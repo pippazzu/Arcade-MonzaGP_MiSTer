@@ -1,0 +1,240 @@
+# Monza GP logic board, sheet 2 of 4: ROAD (PDF pages 12-13).
+# Trace: monza/docs/trace/ROAD_TRACE.md, checked in a
+# second reading (it agrees on every
+# net). The trace's "Unresolved" items are cited as U<n>.
+#
+# Labels V0-V7 (vertical road counter), H0-H13 (horizontal road counter),
+# TC1-TC4 (tile code), RD1-RD8 (road ROM data), DB0_n-DB7_n (inverted CPU
+# data) and X are the trace's names, not drawn. The 2708s' supply pins are
+# not modelled.
+
+sheet ROAD
+
+## vertical road counter, loaded by the CPU, counted by CP ENDRIGA
+chip ICROAD_191_1 74191
+chip ICROAD_191_2 74191
+chip ICROAD_7404_a 7404          # 13 -> 12
+chip ICROAD_7408_a 7408          # 1, 2 -> 3
+# CP ENDRIGA ("end of line"), tied to C26. C26 is VA2 on the CPU board's
+# trace (U7). The same net loads the horizontal counter.
+net CP_ENDRIGA   BOARD:C26 [2] ICROAD_191_1.14 ICROAD_191_3.14 ICROAD_161_1.9 ICROAD_161_2.9 ICROAD_161_3.9 ICROAD_161_4.9
+# BLN VERT (vertical blanking), from C30. C30 is VA3 on the CPU board's trace (U7).
+net BLN_VERT     BOARD:C30 ICROAD_191_1.4 ICROAD_191_2.4 ICROAD_191_3.4 ICROAD_191_4.4 ICROAD_7404_a.13
+net -            ICROAD_7404_a.12 [1]
+net -            ICROAD_42.1 ICROAD_191_1.11 ICROAD_191_2.11       # probable (long run on p13)
+net -            ICROAD_191_1.13 ICROAD_191_2.14
+net HALF_V       ICROAD_107.3 ICROAD_191_1.5 [44]   # "1/2 V" drawn as a fraction; to 191-1 probable (seam); [44] vs [49] on the video sheet (U11)
+# U1: 191-2's D/U and the tile PROM's A3 are wired only to each other, with
+# no driver (checked on the scan, p12 (820,590,1180,1000)). As drawn they float.
+net OPEN         ICROAD_191_2.5 ICROAD_S287_1.4
+net V0           ICROAD_191_1.3 ICROAD_2708_1.8 ICROAD_2708_2.8 ICROAD_2708_3.8 ICROAD_2708_4.8
+net V1           ICROAD_191_1.2 ICROAD_2708_1.7 ICROAD_2708_2.7 ICROAD_2708_3.7 ICROAD_2708_4.7
+net V2           ICROAD_191_1.6 ICROAD_2708_1.6 ICROAD_2708_2.6 ICROAD_2708_3.6 ICROAD_2708_4.6
+net V3           ICROAD_191_1.7 ICROAD_2708_1.5 ICROAD_2708_2.5 ICROAD_2708_3.5 ICROAD_2708_4.5 ICROAD_7408_a.2
+net V4           ICROAD_191_2.3 ICROAD_2708_1.4 ICROAD_2708_2.4 ICROAD_2708_3.4 ICROAD_2708_4.4 ICROAD_7408_a.1
+net V5           ICROAD_191_2.2 ICROAD_S287_1.5
+net V6           ICROAD_191_2.6 ICROAD_S287_1.6
+net V7           ICROAD_191_2.7 ICROAD_S287_1.7
+net X            ICROAD_7408_a.3 ICROAD_7432_f.4 ICROAD_7408_d.12  # probable (long run)
+
+## the inverted CPU data bus: in on [27]-[34], out again on [7]-[14]
+# [7]-[14] in order: probable (row order across p13)
+net DB0_n        [27] [7]  ICROAD_191_1.15 ICROAD_191_3.15 ICROAD_374_2.3  ICROAD_374_3.3
+net DB1_n        [28] [8]  ICROAD_191_1.1  ICROAD_191_3.1  ICROAD_374_2.4  ICROAD_374_3.4
+net DB2_n        [29] [9]  ICROAD_191_1.10 ICROAD_191_3.10 ICROAD_374_2.7  ICROAD_374_3.7
+net DB3_n        [30] [10] ICROAD_191_1.9  ICROAD_191_3.9  ICROAD_374_2.8  ICROAD_374_3.8
+net DB4_n        [31] [11] ICROAD_191_2.15 ICROAD_191_4.15 ICROAD_374_2.13 ICROAD_374_3.13
+net DB5_n        [32] [12] ICROAD_191_2.1  ICROAD_191_4.1  ICROAD_374_2.14 ICROAD_374_3.14
+net DB6_n        [33] [13] ICROAD_191_2.10 ICROAD_191_4.10 ICROAD_374_2.17 ICROAD_374_3.17
+net DB7_n        [34] [14] ICROAD_191_2.9  ICROAD_191_4.9  ICROAD_374_2.18 ICROAD_374_3.18
+
+## 1/2 V: a second CPU-loaded line count
+chip ICROAD_191_3 74191
+chip ICROAD_191_4 74191
+chip ICROAD_7404_b 7404          # 1 -> 2
+chip ICROAD_107 74107            # first half
+net -            ICROAD_42.2 ICROAD_191_3.11 ICROAD_191_4.11 ICROAD_107.13   # probable (run on p13)
+net -            ICROAD_191_3.13 ICROAD_191_4.14
+net GND          ICROAD_191_3.5 ICROAD_191_4.5
+net -            ICROAD_191_4.13 ICROAD_7404_b.1
+net -            ICROAD_7404_b.2 ICROAD_107.12
+net GND          ICROAD_107.4
+net OPEN         ICROAD_107.1                      # J: not drawn
+
+## horizontal road counter: reloaded every line with the CPU's 16-bit value
+chip ICROAD_374_2 74374          # low byte
+chip ICROAD_374_3 74374          # high byte
+chip ICROAD_161_1 74161
+chip ICROAD_161_2 74161
+chip ICROAD_161_3 74161
+chip ICROAD_161_4 74161
+net GND          ICROAD_374_2.1 ICROAD_374_3.1
+net -            ICROAD_42.3 ICROAD_374_2.11       # probable (long run)
+net -            ICROAD_42.4 ICROAD_374_3.11       # probable (long run)
+net -            ICROAD_374_2.2  ICROAD_161_1.3
+net -            ICROAD_374_2.5  ICROAD_161_1.4
+net -            ICROAD_374_2.6  ICROAD_161_1.5
+net -            ICROAD_374_2.9  ICROAD_161_1.6
+net -            ICROAD_374_2.12 ICROAD_161_2.3
+net -            ICROAD_374_2.15 ICROAD_161_2.4
+net -            ICROAD_374_2.16 ICROAD_161_2.5
+net -            ICROAD_374_2.19 ICROAD_161_2.6
+net -            ICROAD_374_3.2  ICROAD_161_3.3
+net -            ICROAD_374_3.5  ICROAD_161_3.4
+net -            ICROAD_374_3.6  ICROAD_161_3.5
+net -            ICROAD_374_3.9  ICROAD_161_3.6
+net -            ICROAD_374_3.12 ICROAD_161_4.3
+net -            ICROAD_374_3.15 ICROAD_161_4.4
+net -            ICROAD_374_3.16 ICROAD_161_4.5
+net -            ICROAD_374_3.19 ICROAD_161_4.6 ICROAD_2708_5.22 ICROAD_7410_a.13   # Q8; the two branches probable
+# CP DOT from the video sheet ([36], the inverted C25), sent on to [3]; probable
+net -            [36] [3] ICROAD_161_1.2 ICROAD_161_2.2 ICROAD_161_3.2 ICROAD_161_4.2
+net -            ICROAD_161_1.15 ICROAD_161_2.10
+net -            ICROAD_161_2.15 ICROAD_161_3.10
+net -            ICROAD_161_3.15 ICROAD_161_4.10
+net OPEN         ICROAD_161_1.10 ICROAD_161_1.7 ICROAD_161_2.7 ICROAD_161_3.7 ICROAD_161_4.7   # not drawn
+net OPEN         ICROAD_161_1.1 ICROAD_161_2.1 ICROAD_161_3.1 ICROAD_161_4.1                   # /CLR: not drawn
+# h rows: probable (each followed pin to pin by the line tool)
+net H0           ICROAD_161_1.14 ICROAD_153.14
+net H1           ICROAD_161_1.13 ICROAD_153.2 ICROAD_7404_d.3
+net H2           ICROAD_161_1.12 ICROAD_2708_1.3 ICROAD_2708_2.3 ICROAD_2708_3.3 ICROAD_2708_4.3
+net H3           ICROAD_161_1.11 ICROAD_2708_1.2 ICROAD_2708_2.2 ICROAD_2708_3.2 ICROAD_2708_4.2
+net H4           ICROAD_161_2.14 ICROAD_2708_1.1 ICROAD_2708_2.1 ICROAD_2708_3.1 ICROAD_2708_4.1 ICROAD_7404_c.11
+net H5           ICROAD_161_2.13 ICROAD_2708_5.8
+net H6           ICROAD_161_2.12 ICROAD_2708_5.7
+net H7           ICROAD_161_2.11 ICROAD_2708_5.6
+net H8           ICROAD_161_3.14 ICROAD_2708_5.5
+net H9           ICROAD_161_3.13 ICROAD_2708_5.4
+net H10          ICROAD_161_3.12 ICROAD_2708_5.3
+net H11          ICROAD_161_3.11 ICROAD_2708_5.2
+net H12          ICROAD_161_4.14 ICROAD_2708_5.1
+net H13          ICROAD_161_4.13 ICROAD_2708_5.23
+
+## track map and tile code
+chip ICROAD_2708_5 2708          # map ROM
+chip ICROAD_7404_c 7404          # 11 -> 10
+chip ICROAD_374_1 74374          # map latch
+chip ICROAD_S287_1 74S287        # tile-code PROM
+chip ICROAD_139 74139            # first half, printed "74139"
+# U6: the map ROM's bottom pin has no number printed; by position it is /CS (20)
+net GND          ICROAD_2708_5.20
+net -            ICROAD_2708_5.9  ICROAD_374_1.3
+net -            ICROAD_2708_5.10 ICROAD_374_1.4
+net -            ICROAD_2708_5.11 ICROAD_374_1.7
+net -            ICROAD_2708_5.13 ICROAD_374_1.8
+net -            ICROAD_2708_5.14 ICROAD_374_1.13
+net -            ICROAD_2708_5.15 ICROAD_374_1.14
+net -            ICROAD_2708_5.16 ICROAD_374_1.17
+net -            ICROAD_2708_5.17 ICROAD_374_1.18
+net GND          ICROAD_374_1.1
+net -            ICROAD_7404_c.10 ICROAD_374_1.11
+net -            ICROAD_374_1.2 ICROAD_S287_1.3
+net -            ICROAD_374_1.5 ICROAD_S287_1.2
+net -            ICROAD_374_1.6 ICROAD_S287_1.1
+net -            ICROAD_374_1.9 ICROAD_S287_1.15
+net -            ICROAD_374_1.12 [5]                # map bit 5
+net -            ICROAD_374_1.15 [6]                # map bit 6
+net GND          ICROAD_S287_1.13 ICROAD_S287_1.14
+net TC1          ICROAD_S287_1.12 ICROAD_2708_1.23 ICROAD_2708_2.23 ICROAD_2708_3.23 ICROAD_2708_4.23 ICROAD_174.14
+net TC2          ICROAD_S287_1.11 ICROAD_2708_1.22 ICROAD_2708_2.22 ICROAD_2708_3.22 ICROAD_2708_4.22 ICROAD_174.13
+net TC3          ICROAD_S287_1.10 ICROAD_139.2 ICROAD_174.11
+net TC4          ICROAD_S287_1.9  ICROAD_139.3 ICROAD_174.6
+net GND          ICROAD_139.1
+net -            ICROAD_139.4 ICROAD_2708_1.20
+net -            ICROAD_139.5 ICROAD_2708_2.20
+net -            ICROAD_139.6 ICROAD_2708_3.20
+net SEL3         ICROAD_139.7 ICROAD_2708_4.20 ICROAD_174.4   # probable (seam)
+
+## road ROMs, pixel latch and multiplexer
+chip ICROAD_2708_1 2708
+chip ICROAD_2708_2 2708
+chip ICROAD_2708_3 2708
+chip ICROAD_2708_4 2708
+chip ICROAD_7404_d 7404          # 3 -> 4
+chip ICROAD_374_4 74374          # pixel-byte latch
+chip ICROAD_153 74153
+# The four ROMs share one data bus (rows kept in order across the seam: probable)
+net RD1          ICROAD_2708_1.9  ICROAD_2708_2.9  ICROAD_2708_3.9  ICROAD_2708_4.9  ICROAD_374_4.3
+net RD2          ICROAD_2708_1.10 ICROAD_2708_2.10 ICROAD_2708_3.10 ICROAD_2708_4.10 ICROAD_374_4.4
+net RD3          ICROAD_2708_1.11 ICROAD_2708_2.11 ICROAD_2708_3.11 ICROAD_2708_4.11 ICROAD_374_4.7
+net RD4          ICROAD_2708_1.13 ICROAD_2708_2.13 ICROAD_2708_3.13 ICROAD_2708_4.13 ICROAD_374_4.8
+net RD5          ICROAD_2708_1.14 ICROAD_2708_2.14 ICROAD_2708_3.14 ICROAD_2708_4.14 ICROAD_374_4.13
+net RD6          ICROAD_2708_1.15 ICROAD_2708_2.15 ICROAD_2708_3.15 ICROAD_2708_4.15 ICROAD_374_4.14
+net RD7          ICROAD_2708_1.16 ICROAD_2708_2.16 ICROAD_2708_3.16 ICROAD_2708_4.16 ICROAD_374_4.17
+net RD8          ICROAD_2708_1.17 ICROAD_2708_2.17 ICROAD_2708_3.17 ICROAD_2708_4.17 ICROAD_374_4.18
+net GND          ICROAD_374_4.1
+net -            ICROAD_7404_d.4 ICROAD_374_4.11 ICROAD_174.9   # to the 74174: probable
+net -            ICROAD_374_4.2  ICROAD_153.3
+net -            ICROAD_374_4.5  ICROAD_153.4
+net -            ICROAD_374_4.6  ICROAD_153.5
+net -            ICROAD_374_4.9  ICROAD_153.6
+net -            ICROAD_374_4.12 ICROAD_153.13
+net -            ICROAD_374_4.15 ICROAD_153.12
+net -            ICROAD_374_4.16 ICROAD_153.11
+net -            ICROAD_374_4.19 ICROAD_153.10
+net GND          ICROAD_153.1 ICROAD_153.15
+# BIT 0 and bit 1 each have a 1k pull-up
+net BIT_0        ICROAD_153.7 ICROAD_S287_2.5 ICROAD_7432_a.10 ICROAD_7432_b.1 [39]   # "BIT 0" (zero drawn slashed)
+net BIT_1        ICROAD_153.9 ICROAD_S287_2.6 ICROAD_7432_c.4  # label made up: not drawn
+
+## tile code delayed to the pixel, colour PROM and gates
+chip ICROAD_174 74174
+chip ICROAD_LS139 74139          # second half, printed "74LS139"; maybe one package with ROAD-139: not drawn
+chip ICROAD_S287_2 74S287        # colour PROM
+net OPEN         ICROAD_174.3 ICROAD_174.1         # 1D: a short stub (U5); /CLR: not drawn
+net NC           ICROAD_174.2                      # 1Q: a short stub (U5)
+net SEL3'        ICROAD_174.5 ICROAD_LS139.15      # probable (seam)
+net TC4'         ICROAD_174.7  ICROAD_S287_2.7 [40]                   # probable (seam)
+net TC3'         ICROAD_174.10 ICROAD_S287_2.2 [43]                   # probable
+net TC2'         ICROAD_174.12 ICROAD_S287_2.4 ICROAD_LS139.13 [41]   # probable
+net TC1'         ICROAD_174.15 ICROAD_S287_2.3 ICROAD_LS139.14 [42]   # probable
+net GND          ICROAD_S287_2.15 ICROAD_S287_2.13
+# U2: the colour PROM's /S2, the +CELESTE gate and [4] (arrow out), with no
+# driver on this sheet. The My Car sheet sends BLANK on its [4] (second reading).
+net BLANK        ICROAD_S287_2.14 ICROAD_7432_d.1 [4]   # label as the My Car sheet draws [4]; none here
+net -            ICROAD_7408_d.11 ICROAD_S287_2.1  # probable
+# Colour lines, each PROM output with a 1k pull-up
+net BLU          ICROAD_S287_2.12 [26]
+net VERDE        ICROAD_S287_2.11 [24]
+net ROSSO        ICROAD_S287_2.10 [25]
+net -            ICROAD_S287_2.9 ICROAD_7432_c.5 ICROAD_7432_b.2   # O4: 1k pull-up
+chip ICROAD_7432_a 7432          # 9, 10 -> 8
+chip ICROAD_7432_b 7432          # 1, 2 -> 3
+chip ICROAD_7432_c 7432          # 4, 5 -> 6
+chip ICROAD_7432_d 7432          # 2, 1 -> 3
+chip ICROAD_7432_f 7432          # 4, 5 -> 6
+chip ICROAD_7408_b 7408          # 4, 5 -> 6
+chip ICROAD_7408_c 7408          # 9, 10 -> 8
+chip ICROAD_7408_d 7408          # 12, 13 -> 11
+chip ICROAD_7410_a 7410          # 13, 1, 2 -> 12
+chip ICROAD_7410_b 7410          # 3, 4, 5 -> 6, inputs tied
+net GRIGIO_CHIARO ICROAD_7432_b.3 [22]            # 1n to ground
+net GRIGIO_SCURO ICROAD_7432_c.6 [23]
+net -            ICROAD_LS139.9 ICROAD_7432_a.9 ICROAD_7408_b.4   # 2Y3; to the 7432 probable (long run)
+net ROSSO_SCURO  ICROAD_7432_a.8 [21]              # probable
+net -            ICROAD_LS139.10 ICROAD_7408_b.5
+net -            ICROAD_LS139.12 ICROAD_7408_c.9
+net -            ICROAD_LS139.11 ICROAD_7408_c.10
+net -            ICROAD_7408_b.6 ICROAD_7410_a.1
+net -            ICROAD_7408_c.8 ICROAD_7432_f.5 ICROAD_7410_b.3 ICROAD_7410_b.4 ICROAD_7410_b.5
+net -            ICROAD_7432_f.6 ICROAD_7410_a.2
+net -            ICROAD_7410_b.6 ICROAD_7408_d.13
+net -            ICROAD_7410_a.12 ICROAD_7432_d.2  # probable
+net CELESTE      ICROAD_7432_d.3 [20]              # drawn "+CELESTE"; probable
+
+## CPU write decoder
+chip ICROAD_42 7442
+chip ICROAD_7432_e 7432          # 9, 10 -> 8
+# U3: inputs A, B, C are three lines that end at the right margin with no
+# pad, label or arrow (checked on the scan, p13 (1250,1800,1785,2400)). Their
+# source is not drawn: they are ports from the unmodelled ROAD_U3.
+net A            EXT:ROAD_U3 ICROAD_42.15
+net B            EXT:ROAD_U3 ICROAD_42.14
+net C            EXT:ROAD_U3 ICROAD_42.13
+# U4: two unnumbered open-circle terminals feed the 7432 and leave on [47] and [46]
+net -            BOARD ICROAD_7432_e.9 [47]
+net -            BOARD ICROAD_7432_e.10 [46]
+net -            ICROAD_7432_e.8 ICROAD_42.12 [15]  # [15] labelled "b + CS7" (bars over CS7), the first character unclear
+net RESET_TEST   ICROAD_42.5 [35]
+net -            ICROAD_42.6 [56]
+net -            ICROAD_42.7 [57]

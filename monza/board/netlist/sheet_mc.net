@@ -1,0 +1,307 @@
+# Monza GP logic board, sheet 3 of 4: MY CAR (PDF pages 14-15).
+# Trace: monza/docs/trace/MY_CAR_TRACE.md, checked in a
+# second reading (it agrees on every
+# net it re-read). The trace's "Unresolved" items are cited as U<n>.
+#
+# Pins the trace marks "not traced" are not guessed: an input becomes a port
+# from the unmodelled part EXT:MC_NT ("not traced"), EXT:MC_U8 or EXT:MC_U11,
+# an output a port to EXT:MC_NT. Branches the trace saw but did not follow
+# are named in comments.
+#
+# Pads. The sheet prints no legend: its unboxed numbered circles are written
+# MC40, MC41, MC43, MC47 (circle "40" and so on on this sheet), because if
+# they were connector C they would clash with the CPU board's and the video
+# sheet's use of C40, C41, C43 (U9). Interconnection numbers used twice on
+# the logic board are kept apart with primes and joined to nothing:
+#   [27'] is the [27] that carries LUCI (the video sheet's p10 [27]);
+#   [56'], [57'], [58'], [59'] are this sheet's line-counter and MC-42-1
+#   pads; the plain [56], [57] are the Road sheet's strobes and the plain
+#   [58], [59] MC-42-2's (U10). Which of them the Other Car sheet takes is
+#   settled there, not here.
+#
+# Labels SEL, S1729, N608, W, MD1-MD8 (ROM data) and DB0_n-DB7_n are the
+# trace's names, not drawn.
+
+sheet MC
+
+## line counter: counts ENDRIGA, loaded by SYN Q
+chip ICMC_161_1 74161
+chip ICMC_161_2 74161
+chip ICMC_42_1 7442
+net SYN_Q        [1] ICMC_161_1.9 ICMC_161_2.9 ICMC_161_3.9 ICMC_161_4.9
+net ENDRIGA      [2] ICMC_161_1.2 ICMC_161_2.2 ICMC_161_3.2 ICMC_161_4.2 ICMC_161_5.9 ICMC_161_6.9
+net OPEN         ICMC_161_1.3 ICMC_161_1.4 ICMC_161_1.5 ICMC_161_1.6 ICMC_161_1.7   # open stubs (U1)
+net GND          ICMC_161_2.3 ICMC_161_2.4 ICMC_161_2.5 ICMC_161_2.6
+net OPEN         ICMC_161_1.10 ICMC_161_2.7 ICMC_161_1.1 ICMC_161_2.1              # not drawn
+net -            ICMC_161_1.15 ICMC_161_2.10
+net -            ICMC_161_1.14 [57']
+net -            ICMC_161_1.13 [58']
+net -            ICMC_161_1.12 [59']
+net -            ICMC_161_1.11 [60]
+net -            ICMC_161_2.14 [61]
+net -            ICMC_161_2.13 [62] ICMC_42_1.15
+net -            ICMC_161_2.12 [63] ICMC_42_1.14
+net -            ICMC_161_2.11 [64] ICMC_42_1.13
+net GND          ICMC_42_1.12
+net -            ICMC_42_1.5 [56']
+
+## car position on the line axis: steering or CPU steps, loaded by the CPU
+chip ICMC_153_1 74153
+chip ICMC_193_1 74193
+chip ICMC_193_2 74193
+chip ICMC_161_3 74161
+chip ICMC_161_4 74161
+net GND          ICMC_153_1.1 ICMC_153_1.15
+net -            ICMC_42_2.1 ICMC_153_1.6 ICMC_153_1.4      # Y0: CPU step down
+net -            ICMC_42_2.2 ICMC_153_1.10 ICMC_153_1.12    # Y1: CPU step up
+net VOLANTE      BOARD:MC40 ICMC_153_1.5                    # "VOLANTE" (steering wheel), circle 40 (U9)
+net -            BOARD:MC41 ICMC_153_1.11                   # circle 41, under the same label (U9)
+net VCC          ICMC_153_1.3 ICMC_153_1.13
+net W_UP_n       [47] ICMC_153_1.14                         # "W uP" with a bar over W (micro-P write); small "42" beside the pad
+net -            ICMC_374_2.2 ICMC_153_1.2
+net -            ICMC_153_1.7 ICMC_193_1.4
+net -            ICMC_153_1.9 ICMC_193_1.5
+net -            ICMC_42_2.5 ICMC_193_1.11 ICMC_193_2.11    # Y4: load
+# 193-2 pin 9 is grounded. On the 74193 data sheet pin 9 is D and pin 10 C; the
+# trace's table names them the other way round, so its "0xBF" load (U2) is
+# 0x7F by pin number.
+net GND          ICMC_193_1.14 ICMC_193_2.14 ICMC_193_2.9
+net OPEN         ICMC_193_1.15 ICMC_193_1.1 ICMC_193_1.10 ICMC_193_1.9 ICMC_193_2.15 ICMC_193_2.1 ICMC_193_2.10   # data: not drawn (U2)
+net -            ICMC_193_1.12 ICMC_193_2.5
+net -            ICMC_193_1.13 ICMC_193_2.4
+net -            ICMC_193_1.3 ICMC_161_3.3
+net -            ICMC_193_1.2 ICMC_161_3.4
+net -            ICMC_193_1.6 ICMC_161_3.5
+net -            ICMC_193_1.7 ICMC_161_3.6
+net -            ICMC_193_2.3 ICMC_161_4.3
+net -            ICMC_193_2.2 ICMC_161_4.4
+net -            ICMC_193_2.6 ICMC_161_4.5
+net -            ICMC_193_2.7 ICMC_161_4.6
+# U3: neither MC-161-3/-4 nor MC-161-5/-6 is drawn cascaded; ENP, ENT and /CLR open
+net OPEN         ICMC_161_3.7 ICMC_161_3.10 ICMC_161_3.1 ICMC_161_4.7 ICMC_161_4.10 ICMC_161_4.1
+net -            ICMC_161_3.14 ICMC_2708_a.8 ICMC_2708_b.8 ICMC_2708_c.8
+net -            ICMC_161_3.13 ICMC_2708_a.7 ICMC_2708_b.7 ICMC_2708_c.7
+net -            ICMC_161_3.12 ICMC_2708_a.6 ICMC_2708_b.6 ICMC_2708_c.6
+net -            ICMC_161_3.11 ICMC_2708_a.5 ICMC_2708_b.5 ICMC_2708_c.5
+net -            ICMC_161_4.14 ICMC_139_1.2 ICMC_2708_a.4 ICMC_2708_b.4 ICMC_2708_c.4
+net -            ICMC_161_4.13 ICMC_7404_1.1 ICMC_157.2 ICMC_7486_1.2   # to the 74157: probable
+net -            ICMC_161_4.12 ICMC_7486_1.1 ICMC_7486_2.9 ICMC_157.5   # the branch up is MC-157 2A: probable, across the seam (U11) (2026-12-12 reading, monza/docs/LOGIC_OPEN_READING.md)
+net -            ICMC_161_4.11 ICMC_7486_2.10 ICMC_287.3        # to the PROM: probable
+chip ICMC_7404_1 7404            # 1 -> 2
+chip ICMC_139_1 74139            # first half
+net -            ICMC_7404_1.2 ICMC_139_1.3
+net -            ICMC_139_1.4 ICMC_7400_1.13      # probable (seam), and Y1-Y3 the same
+net -            ICMC_139_1.5 ICMC_7408_5.4
+net -            ICMC_139_1.6 ICMC_7408_5.5
+net -            ICMC_139_1.7 ICMC_7400_1.12
+
+## car position on the dot axis
+chip ICMC_374_1 74374
+chip ICMC_161_5 74161
+chip ICMC_161_6 74161
+# the inverted CPU data, "D0"-"D7" here, on [7]-[14]
+net DB0_n        [7]  ICMC_374_1.3  ICMC_374_2.3
+net DB1_n        [8]  ICMC_374_1.4  ICMC_374_2.4
+net DB2_n        [9]  ICMC_374_1.7  ICMC_374_2.7
+net DB3_n        [10] ICMC_374_1.8  ICMC_374_2.8
+net DB4_n        [11] ICMC_374_1.13 ICMC_374_2.13
+net DB5_n        [12] ICMC_374_1.14 ICMC_374_2.14
+net DB6_n        [13] ICMC_374_1.17 ICMC_374_2.17
+net DB7_n        [14] ICMC_374_1.18 ICMC_374_2.18
+net GND          ICMC_374_1.1
+net -            ICMC_42_2.3 ICMC_374_1.11      # Y2
+net -            ICMC_374_1.2  ICMC_161_5.3
+net -            ICMC_374_1.5  ICMC_161_5.4
+net -            ICMC_374_1.6  ICMC_161_5.5
+net -            ICMC_374_1.9  ICMC_161_5.6
+net -            ICMC_374_1.12 ICMC_161_6.3
+net -            ICMC_374_1.15 ICMC_161_6.4
+net -            ICMC_374_1.16 ICMC_161_6.5
+net -            ICMC_374_1.19 ICMC_161_6.6
+net CP_DOT       [3] ICMC_161_5.2 ICMC_161_6.2   # "CP DOT"
+net OPEN         ICMC_161_5.7 ICMC_161_5.10 ICMC_161_5.1 ICMC_161_6.7 ICMC_161_6.10 ICMC_161_6.1   # U3
+# dot-counter rows on p15: probable (seam)
+net -            ICMC_161_5.14 ICMC_85_1.10 ICMC_153_2.14
+net -            ICMC_161_5.13 ICMC_85_1.12 ICMC_7404_4.3 ICMC_153_2.2 ICMC_107.9   # to MC-107 pin 9 (2CLK): probable (U6)
+net -            ICMC_161_5.12 ICMC_85_1.13 ICMC_157.3     # 157 1B; pin to dot clear, dot to counter probable (seam) (U11) (2026-12-12 reading, monza/docs/LOGIC_OPEN_READING.md)
+net -            ICMC_161_5.11 ICMC_85_1.15 ICMC_157.6     # 157 2B; as 1B (U11)
+net -            ICMC_161_6.14 ICMC_85_2.10 ICMC_157.10    # 157 3B: pin 10 jogs left to the leftmost vertical; the trace had 1B/2B/3B shifted by one (U11)
+net -            ICMC_161_6.13 ICMC_85_2.12 ICMC_42_3.15
+net -            ICMC_161_6.12 ICMC_85_2.13 ICMC_42_3.14
+net -            ICMC_161_6.11 ICMC_85_2.15 ICMC_42_3.13
+
+## CPU control latch and write decoder
+chip ICMC_374_2 74374
+chip ICMC_42_2 7442
+net GND          ICMC_374_2.1
+net -            ICMC_42_2.4 ICMC_374_2.11      # Y3
+net -            ICMC_374_2.5  ICMC_7427_1.1    # probable
+net -            ICMC_374_2.6  ICMC_7408_1.4 ICMC_7408_2.1 ICMC_7427_2.3
+net -            ICMC_374_2.9  ICMC_7408_1.5 ICMC_7408_2.2 ICMC_139_2.14
+net -            ICMC_374_2.12 ICMC_287.2 ICMC_139_2.13       # probable
+net -            ICMC_374_2.15 ICMC_7400_2.9 ICMC_287.1       # probable
+net -            ICMC_374_2.16 ICMC_287.7       # probable
+net -            ICMC_374_2.19 ICMC_287.4       # probable
+# Connector A pads 5, 4, 3, labelled "A3", "A4", "A5" (small 34, 35, 36
+# beside them). The video sheet passes the same pads to its display
+# connector, so the nets carry its labels.
+net CPU_A3       BOARD:A5 ICMC_42_2.15
+net CPU_A4       BOARD:A4 ICMC_42_2.14
+net CPU_A5       BOARD:A3 ICMC_42_2.13
+net -            [15] ICMC_42_2.12               # D: the enable; not identified (U4)
+net -            ICMC_42_2.6 [59]                # Y5; [59] is drawn twice (U10)
+net -            ICMC_42_2.7 [58]                # Y6; [58] is drawn twice (U10)
+
+## ROM address gates
+chip ICMC_7486_1 7486            # 1, 2 -> 3
+chip ICMC_7486_2 7486            # 9, 10 -> 8
+chip ICMC_7486_3 7486            # 4, 5 -> 6, one input at +5: an inverter
+chip ICMC_7410_1 7410            # 3, 4, 5 -> 6
+chip ICMC_7408_1 7408            # 4, 5 -> 6
+chip ICMC_7408_2 7408            # 1, 2 -> 3
+chip ICMC_7427_1 7427            # 1, 2, 13 -> 12
+chip ICMC_7408_3 7408            # 9, 10 -> 8
+chip ICMC_7427_2 7427            # 3, 4, 5 -> 6
+chip ICMC_7427_3 7427            # 9, 10, 11 -> 8
+chip ICMC_7404_2 7404            # 11 -> 10
+chip ICMC_7408_4 7408            # 12, 13 -> 11
+net -            ICMC_7486_1.3 ICMC_7486_3.4
+net VCC          ICMC_7486_3.5
+net -            ICMC_7486_3.6 ICMC_7410_5.2     # probable (p15)
+net -            ICMC_7486_2.8 ICMC_7410_5.1 ICMC_7410_1.4
+net -            ICMC_7408_1.6 ICMC_7410_1.5
+net SEL          ICMC_7410_1.6 ICMC_7408_4.12 ICMC_7408_6.13 ICMC_7411_1.13 ICMC_157.1   # probable on p15
+net -            ICMC_7408_2.3 ICMC_7427_1.2 ICMC_7427_1.13 ICMC_7408_3.9
+net -            ICMC_7427_1.12 ICMC_7427_3.9
+net CP_RUOTE     BOARD:MC43 ICMC_7408_3.10       # "CP RUOTE" (wheels clock); the number reads 43 or A3 (U13)
+net -            ICMC_7408_3.8 ICMC_7427_3.11
+net S1729        ICMC_7404_3.6 ICMC_7427_2.4 ICMC_7427_2.5 ICMC_7427_3.10   # probable
+net -            ICMC_7427_2.6 ICMC_7404_2.11
+net -            ICMC_7404_2.10 ICMC_7408_4.13   # probable
+net -            ICMC_7427_3.8 ICMC_2708_a.3 ICMC_2708_b.3 ICMC_2708_c.3   # A5
+net -            ICMC_7408_4.11 ICMC_2708_a.2 ICMC_2708_b.2 ICMC_2708_c.2  # A6
+
+## car graphics ROMs
+chip ICMC_2708_a 2708          # the trace's ROM-A (ROM-B, ROM-C: _b, _c), left to right
+chip ICMC_2708_b 2708
+chip ICMC_2708_c 2708
+chip ICMC_157 74157              # printed "74 57"; 74157 pin-out
+net GND          ICMC_157.15 ICMC_157.13
+net OPEN         ICMC_157.14                     # 4A: not drawn
+net -            ICMC_157.4 ICMC_2708_a.1 ICMC_2708_b.1 ICMC_2708_c.1      # A7
+net -            ICMC_157.7 ICMC_2708_a.23 ICMC_2708_b.23 ICMC_2708_c.23   # A8, probable
+net -            ICMC_157.9 ICMC_2708_a.22 ICMC_2708_b.22 ICMC_2708_c.22   # A9, probable
+# U6: by the 74107 data sheet pin 10 is /2CLR and pin 9 2CLK; the trace names
+# them the other way round. Pin numbers checked on the scan, p15 (880,2040,1160,2280):
+# so MC-107 is cleared by 4Y (= NOT SEL) and clocked by MC-161-5 QB.
+net -            ICMC_157.12 ICMC_107.10         # 4Y; probable, long run
+net MD1          ICMC_2708_a.9  ICMC_2708_b.9  ICMC_2708_c.9  ICMC_374_3.3
+net MD2          ICMC_2708_a.10 ICMC_2708_b.10 ICMC_2708_c.10 ICMC_374_3.4
+net MD3          ICMC_2708_a.11 ICMC_2708_b.11 ICMC_2708_c.11 ICMC_374_3.7
+net MD4          ICMC_2708_a.13 ICMC_2708_b.13 ICMC_2708_c.13 ICMC_374_3.8
+net MD5          ICMC_2708_a.14 ICMC_2708_b.14 ICMC_2708_c.14 ICMC_374_3.13
+net MD6          ICMC_2708_a.15 ICMC_2708_b.15 ICMC_2708_c.15 ICMC_374_3.14
+net MD7          ICMC_2708_a.16 ICMC_2708_b.16 ICMC_2708_c.16 ICMC_374_3.17
+net MD8          ICMC_2708_a.17 ICMC_2708_b.17 ICMC_2708_c.17 ICMC_374_3.18
+
+## ROM selects
+chip ICMC_7400_1 7400            # 12, 13 -> 11
+chip ICMC_7408_5 7408            # 4, 5 -> 6
+chip ICMC_139_2 74139            # second half
+chip ICMC_7411_1 7411            # 1, 2, 13 -> 12
+chip ICMC_7410_5 7410            # 1, 2, 13 -> 12
+chip ICMC_7404_3 7404            # 5 -> 6
+chip ICMC_7408_6 7408            # 12, 13 -> 11, drawn pointing left
+chip ICMC_7400_2 7400            # 9, 10 -> 8
+net -            ICMC_7400_1.11 ICMC_7400_2.10   # probable
+net CS_MYCAR_n   ICMC_7408_5.6 ICMC_139_2.15 [45]   # "CS MYCAR" with a bar; probable
+net -            ICMC_139_2.12 ICMC_2708_a.20
+net -            ICMC_139_2.11 ICMC_2708_b.20
+net -            ICMC_139_2.10 ICMC_7411_1.1
+net -            ICMC_7411_1.12 ICMC_2708_c.20 ICMC_7474_1.2   # probable (long run)
+net N608         ICMC_7400_2.8 ICMC_7411_1.2 ICMC_7408_6.12  # probable
+net -            ICMC_7410_5.13 ICMC_7404_5.8    # clear: down x 160-165 through plain crossings (2026-12-12 reading, monza/docs/LOGIC_OPEN_READING.md)
+net -            ICMC_7410_5.12 ICMC_7474_2.12 ICMC_139_1.1   # the riser up x 389 is MC-139-1 /1G (U8), clear with a row profile on the faint part (2026-12-12 reading, monza/docs/LOGIC_OPEN_READING.md)
+net -            ICMC_7408_6.11 ICMC_7404_3.5
+
+## pixel path and colour
+chip ICMC_7404_4 7404            # 3 -> 4
+chip ICMC_374_3 74374            # ROM data latch
+chip ICMC_7474_1 7474            # pins 2, 3, 5 drawn
+chip ICMC_7474_2 7474            # pins 9, 11, 12 drawn
+chip ICMC_153_2 74153            # pixel multiplexer
+chip ICMC_287 74S287             # printed "74 287"
+net -            ICMC_7404_4.4 ICMC_374_3.11 ICMC_7474_1.3 ICMC_7474_2.11
+net GND          ICMC_374_3.1
+net -            ICMC_374_3.2  ICMC_153_2.3  ICMC_85_1.9
+net -            ICMC_374_3.5  ICMC_153_2.4  ICMC_85_1.11
+net -            ICMC_374_3.6  ICMC_153_2.5  ICMC_85_1.14
+net -            ICMC_374_3.9  ICMC_153_2.6  ICMC_85_1.1
+net -            ICMC_374_3.12 ICMC_153_2.13 ICMC_85_2.9
+net -            ICMC_374_3.15 ICMC_153_2.12 ICMC_85_2.11
+net -            ICMC_374_3.16 ICMC_153_2.11 ICMC_85_2.14
+net -            ICMC_374_3.19 ICMC_153_2.10 ICMC_85_2.1
+net OPEN         ICMC_7474_1.1 ICMC_7474_1.4 ICMC_7474_2.13 ICMC_7474_2.10   # /CLR, /PR: not drawn
+net -            ICMC_7474_1.5 ICMC_287.15       # probable
+net -            ICMC_7474_2.9 ICMC_153_2.1 ICMC_153_2.15
+# 1Y and 2Y each have a 1k pull-up and a "220" (unit not printed) between them
+net MYCAR        ICMC_153_2.7 [37] ICMC_287.5 ICMC_7432.12
+net -            ICMC_153_2.9 ICMC_287.6 ICMC_7432.13
+net GND          ICMC_287.13
+net BLU_VIDEO    BOARD:MC47 ICMC_287.14          # circle 47 (U9); probable
+# Colour lines, each with a 1k pull-up
+net GRIGIO_CHIARO ICMC_287.12 [16]
+net VERDE        ICMC_287.11 [17]
+net ROSSO        ICMC_287.10 [18] ICMC_7411_3.10   # the run left and down ends at MC-7411-3 10: clear (2026-12-12 reading, monza/docs/LOGIC_OPEN_READING.md)
+net BLU          ICMC_287.9 [19] ICMC_7411_3.9     # probable; MC-7411-3 9 on it: clear (2026-12-12 reading, monza/docs/LOGIC_OPEN_READING.md)
+
+## comparators: dot counter against the latched ROM byte
+chip ICMC_85_1 7485
+chip ICMC_85_2 7485
+net OPEN         ICMC_85_1.2 ICMC_85_1.3 ICMC_85_1.4   # cascade inputs: not drawn (U5)
+net -            ICMC_85_1.7 ICMC_85_2.2
+net -            ICMC_85_1.6 ICMC_85_2.3
+net -            ICMC_85_1.5 ICMC_85_2.4
+net -            ICMC_85_2.5 ICMC_7410_2.1       # A>B; probable
+net -            ICMC_85_2.7 ICMC_7410_3.5       # A<B; probable
+
+## BLANK
+chip ICMC_7432 7432              # 12, 13 -> 11
+chip ICMC_7410_6 7410            # 9, 10, 11 -> 8
+chip ICMC_7411_3 7411            # 9, 10, 11 -> 8
+net -            ICMC_7432.11 ICMC_7410_6.9
+net -            ICMC_7411_3.8 ICMC_7410_6.11    # probable
+net BLANK        ICMC_7410_6.8 [4]
+net -            [48] ICMC_7411_3.11             # probable
+
+## dot window and headlights ("1 = ACCENDE FARI")
+chip ICMC_42_3 7442
+chip ICMC_7404_5 7404            # 9 -> 8
+chip ICMC_7411_2 7411            # 3, 4, 5 -> 6
+chip ICMC_7400_3 7400            # 1, 2 -> 3
+chip ICMC_7408_8 7408            # 1, 2 -> 3
+chip ICMC_7410_4 7410            # 9, 10, 11 -> 8, inputs tied
+chip ICMC_107 74107              # second half
+chip ICMC_7410_2 7410            # 1, 2, 13 -> 12
+chip ICMC_7410_3 7410            # 3, 4, 5 -> 6
+chip ICMC_7408_7 7408            # 9, 10 -> 8
+chip ICMC_7400_4 7400            # 4, 5 -> 6
+net GND          ICMC_42_3.12
+net -            ICMC_42_3.1 ICMC_7404_5.9
+net -            ICMC_42_3.2 ICMC_7411_2.3
+net -            ICMC_42_3.3 ICMC_7411_2.4
+net -            ICMC_42_3.4 ICMC_7411_2.5
+net -            ICMC_42_3.5 ICMC_7400_3.2
+# J: also a branch up and left, not followed; to MC-7410-4 and MC-107 probable
+net -            ICMC_7411_2.6 ICMC_7400_3.1 ICMC_157.11 ICMC_7410_4.9 ICMC_7410_4.10 ICMC_7410_4.11 ICMC_107.8   # MC-157 3A on it: clear (U11)
+net -            ICMC_7400_3.3 ICMC_7410_1.3 ICMC_7408_8.1   # probable (long run)
+net ACCENDE_FARI [6] ICMC_7408_8.2               # "1 = ACCENDE FARI" (1 turns on the headlights); probable
+net W            ICMC_7408_8.3 ICMC_7410_3.4 ICMC_7410_2.2
+net -            ICMC_7410_4.8 ICMC_107.11
+net -            ICMC_107.5 ICMC_7410_3.3
+net -            ICMC_107.6 ICMC_7410_2.13
+net -            ICMC_7410_2.12 ICMC_7408_7.9
+net -            ICMC_7410_3.6 ICMC_7408_7.10    # 1u to ground (U12)
+net LUCI         ICMC_7408_7.8 [27'] ICMC_7400_4.4   # 1u to ground (U12)
+net BUIO         [5] ICMC_7400_4.5               # "ON 1 = BUIO" (on, 1 = dark)
+net -            ICMC_7400_4.6 [53] ICMC_7410_6.10

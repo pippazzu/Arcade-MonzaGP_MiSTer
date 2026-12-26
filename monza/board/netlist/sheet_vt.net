@@ -1,0 +1,205 @@
+# Monza GP logic board, sheet 1 of 4: VIDEO & TEST (PDF pages 10-11).
+# Trace: monza/docs/trace/VIDEO_TEST_TRACE.md. Its "Unresolved" items are
+# cited as V<n>.
+#
+# The colour outputs are analog and are not modelled. Every source on the
+# sheet pulls a colour line down through an open-collector 7406 / 7407 and a
+# series resistor; the resistors have no printed designators, so each one is
+# an unmodelled part EXT:R<value>_<line> and the gate output is a board port.
+# The lines as drawn (trace, "Video output connector and pull-ups"):
+#   ROSSO  (video pin 1): 1k to N-PU; pulled down by R100_ROSSO, R220_ROSSO,
+#          R1K_ROSSO, R3K3_ROSSO, R3K3_ROSSO_B, R680_ROSSO
+#   VERDE  (video pin 2): 1k to N-PU; R100_VERDE, R470_VERDE, R1K5_VERDE,
+#          R3K3_VERDE
+#   BLU    (video pin 3): no pull-up as drawn; R470_BLU, R3K3_BLU (a tee
+#          without a dot, V2)
+#   ROW3A: 1k to N-PU and R100_ROW3A; it crosses BLU without a dot (V1)
+#   ROW3B: R470_ROW3B and R1K5_ROW3B only; it crosses BLU without a dot (V1)
+#   N-PU: 470R to +5, 100u to ground. Video pin 4: ground.
+# By the pattern ROW3A and ROW3B are almost certainly BLU with two dots
+# missing (V1); that is not a reading, so they are kept apart here.
+
+sheet VT
+
+## colour collectors: active-low requests from the other sheets
+chip ICVT_7420_1 7420            # ROSSO; pins 9, 10, 12, 13 -> 8
+chip ICVT_7420_2 7420            # VERDE; 1, 2, 4, 5 -> 6
+chip ICVT_7420_3 7420            # BLU; 1, 2, 4, 5 -> 6
+chip ICVT_7406_1 7406            # 1 -> 2
+chip ICVT_7406_2 7406            # 3 -> 4
+chip ICVT_7406_3 7406            # 5 -> 6
+chip ICVT_7407_1 7407            # ROSSO MYCAR; 1 -> 2
+net ROSSO        [25] ICVT_7420_1.9
+net ROSSO        [49] ICVT_7420_1.10       # [49] is drawn twice (V5); this is the p10 one
+net ROSSO        [50] ICVT_7420_1.12
+net -            ICVT_7432_2.11 ICVT_7420_1.13
+net -            ICVT_7420_1.8 ICVT_7406_1.1
+net -            ICVT_7406_1.2 EXT:R220_ROSSO
+net VERDE        [17] ICVT_7420_2.1
+net VERDE        [24] ICVT_7420_2.2
+net VERDE        [51] ICVT_7420_2.4
+net -            ICVT_7432_2.8 ICVT_7420_2.5
+net -            ICVT_7420_2.6 ICVT_7406_2.3
+net -            ICVT_7406_2.4 EXT:R100_VERDE
+net BLU          [19] ICVT_7420_3.1
+net BLU          [26] ICVT_7420_3.2
+net BLU          [52] ICVT_7420_3.4
+net -            ICVT_7432_2.6 ICVT_7420_3.5
+net -            ICVT_7420_3.6 ICVT_7406_3.5       # probable (long run)
+net -            ICVT_7406_3.6 EXT:R100_ROW3A      # row 3: no dot on BLU (V1)
+net ROSSO_MYCAR  [18] ICVT_7407_1.1
+net -            ICVT_7407_1.2 EXT:R100_ROSSO
+
+## light and dark grey
+chip ICVT_7410_1 7410            # GRIGIO CHIARO; 1, 2, 13 -> 12
+chip ICVT_7410_2 7410            # 3, 4, 5 -> 6, inputs tied: an inverter
+chip ICVT_7407_2 7407            # 1 -> 2
+chip ICVT_7407_3 7407            # 3 -> 4
+chip ICVT_7407_4 7407            # 5 -> 6
+chip ICVT_7407_5 7407            # GRIGIO SCURO; 9 -> 8, drawn pointing left
+chip ICVT_7407_6 7407            # 11 -> 10
+chip ICVT_7407_7 7407            # 13 -> 12
+net GRIGIO_CHIARO [16] ICVT_7410_1.1
+net GRIGIO_CHIARO [22] ICVT_7410_1.2
+net -            ICVT_7432_1.3 ICVT_7410_1.13
+net -            ICVT_7410_1.12 ICVT_7410_2.3 ICVT_7410_2.4 ICVT_7410_2.5
+net -            ICVT_7410_2.6 ICVT_7407_2.1 ICVT_7407_3.3 ICVT_7407_4.5
+net -            ICVT_7407_2.2 EXT:R1K_ROSSO
+net -            ICVT_7407_3.4 EXT:R470_VERDE
+net -            ICVT_7407_4.6 EXT:R470_ROW3B      # row 3: no dot on BLU (V1)
+net GRIGIO_SCURO [23] ICVT_7407_5.9 ICVT_7407_6.11 ICVT_7407_7.13   # probable (long run)
+net -            ICVT_7407_5.8 EXT:R3K3_ROSSO
+net -            ICVT_7407_6.10 EXT:R1K5_VERDE
+net -            ICVT_7407_7.12 EXT:R1K5_ROW3B     # row 3, with R470_ROW3B only (V1)
+
+## lights, dark red, light blue
+chip ICVT_7407_8 7407            # ROSSO SCURO; 11 -> 10
+chip ICVT_7407_9 7407            # CELESTE; 13 -> 12
+chip ICVT_7407_10 7407           # LUCI; 3 -> 4, drawn pointing up
+chip ICVT_7407_11 7407           # 5 -> 6
+chip ICVT_7407_12 7407           # 9 -> 8
+net ROSSO_SCURO  [21] ICVT_7407_8.11
+net -            ICVT_7407_8.10 EXT:R680_ROSSO
+net CELESTE      [20] ICVT_7407_9.13
+net -            ICVT_7407_9.12 EXT:R470_BLU
+net LUCI         [27'] ICVT_7407_10.3 ICVT_7407_11.5 ICVT_7407_12.9  # [27] is drawn twice (V5): the p10 one; the Road sheet takes /DB0 on [27]
+net -            ICVT_7407_10.4 EXT:R3K3_ROSSO_B
+net -            ICVT_7407_11.6 EXT:R3K3_VERDE
+net -            ICVT_7407_12.8 EXT:R3K3_BLU       # reaches BLU by a tee without a dot (V2)
+
+## colour-attribute RAM, gated by the text video
+# VT-74367-1 is not modelled: its drawn pin numbers do not fit a 74367 (V3;
+# checked on the scan, p10 (1060,1830,1560,2280)). Its drawn pins are ports
+# of the board: the 2101 outputs go to it, and PIN2, PIN7, PIN10, PIN15 (made-up
+# labels: its drawn pin numbers) come back from it. As drawn, "9" (C31) is its
+# only control-like pin; C31 is VA0 on the CPU board's trace (V4).
+chip ICVT_2101 2101              # 256 x 4 RAM: A0-A7 the screen-data bits, data in = /DB0-/DB3
+chip ICVT_7432_2 7432            # "74 32" box: 4, 5 -> 6; 9, 10 -> 8; 12, 13 -> 11
+chip ICVT_7420_4 7420            # 9, 10, 12, 13 -> 8: attribute bits all high
+chip ICVT_7432_1 7432            # 1, 2 -> 3, drawn mirrored
+chip ICVT_7404_4 7404            # 13 -> 12
+net A0           BOARD:C36 ICVT_2101.4             # labelled "A0" (zero drawn slashed) at the pad
+net -            BOARD:C40 ICVT_2101.3
+net -            BOARD:C35 ICVT_2101.2
+net -            BOARD:C34 ICVT_2101.1
+net -            BOARD:C33 ICVT_2101.21
+net -            BOARD:C20 ICVT_2101.5
+net -            BOARD:C21 ICVT_2101.6
+net A7           BOARD:C22 ICVT_2101.7             # labelled "A7" at the pad
+net -            BOARD:C41 ICVT_2101.19            # /CE1
+net -            BOARD:C27 ICVT_2101.20            # /WE
+net VCC          ICVT_2101.17                      # CE2
+net GND          ICVT_2101.18                      # OD: outputs always on
+net -            ICVT_2101.10 EXT:VT_74367_1       # DO1 to its drawn "4"
+net -            ICVT_2101.12 EXT:VT_74367_1       # DO2 to "5"
+net -            ICVT_2101.14 EXT:VT_74367_1       # DO3 to "12"
+net -            ICVT_2101.16 EXT:VT_74367_1       # DO4 to "13"
+net PIN2         EXT:VT_74367_1 ICVT_7432_2.13 ICVT_7420_4.9
+net PIN7         EXT:VT_74367_1 ICVT_7432_2.10 ICVT_7420_4.10
+net PIN10        EXT:VT_74367_1 ICVT_7432_2.4 ICVT_7420_4.12 ICVT_7420_4.13
+net PIN15        EXT:VT_74367_1 [55]
+net PIN9         BOARD:C31 EXT:VT_74367_1          # a conflict with the CPU board's trace (V4)
+net VIDEO        BOARD:C44 ICVT_7404_4.13          # "VIDEO" and a glyph read as alpha; the glyph is uncertain (V10)
+# N-VID = NOT VIDEO; probable (it crosses the page seam)
+net -            ICVT_7404_4.12 ICVT_7432_2.12 ICVT_7432_2.9 ICVT_7432_2.5 ICVT_7432_1.1
+net -            ICVT_7420_4.8 ICVT_7432_1.2
+
+## inverted data bus, to the display connector and the other sheets
+chip ICVT_7404_1 7404            # "74 04" box: 1 -> 2, 3 -> 4, 5 -> 6, 9 -> 8
+chip ICVT_7404_2 7404            # "74 04" box, same pins
+# The data bus DB0-DB7 on connector A (labelled "uP, DB0 ... DB7" (micro-P)). The
+# display connector's pins 1-8 carry it too, drawn as a bus bracket without a
+# bit order (V9): not listed. Pins 28-35 are ground, +5 and +12.
+net DB0          BOARD:A9 ICVT_7404_1.1 ICVT_74367_2.3
+net DB1          BOARD:A10 ICVT_7404_1.3 ICVT_74367_2.5
+net DB2          BOARD:A11 ICVT_7404_1.5 ICVT_74367_2.7
+net DB3          BOARD:A18 ICVT_7404_1.9 ICVT_74367_2.11
+net DB4          BOARD:A17 ICVT_7404_2.1 ICVT_74367_2.13
+net DB5          BOARD:A16 ICVT_7404_2.3 ICVT_74367_2.9
+net DB6          BOARD:A15 ICVT_7404_2.5
+net DB7          BOARD:A14 ICVT_7404_2.9
+# /DB0-/DB7: labels made up (the trace's names); not drawn
+net DB0_n        ICVT_7404_1.2 ICVT_2101.9 BOARD:D9 [27]     # [27] drawn twice (V5): the p11 one; DI path probable (seam)
+net DB1_n        ICVT_7404_1.4 ICVT_2101.11 BOARD:D10 [28]
+net DB2_n        ICVT_7404_1.6 ICVT_2101.13 BOARD:D11 [29]
+net DB3_n        ICVT_7404_1.8 ICVT_2101.15 BOARD:D12 [30]
+net DB4_n        ICVT_7404_2.2 BOARD:D13 [31]
+net DB5_n        ICVT_7404_2.4 BOARD:D14 [32]
+net DB6_n        ICVT_7404_2.6 BOARD:D15 [33]
+net DB7_n        ICVT_7404_2.8 BOARD:D16 [34]
+# Display connector pins 17-26, passed through from connector A. Labels made
+# up from the CPU board's trace (A2, A1 are its "A6", "A7", CPU_IO U1).
+net CPU_A0       BOARD:A8 BOARD:D17
+net CPU_A1       BOARD:A7 BOARD:D18
+net CPU_A2       BOARD:A6 BOARD:D19
+net CPU_A3       BOARD:A5 BOARD:D20
+net CPU_A4       BOARD:A4 BOARD:D21
+net CPU_A5       BOARD:A3 BOARD:D22
+net CPU_A6       BOARD:A2 BOARD:D23
+net CPU_A7       BOARD:A1 BOARD:D24
+net CPU_P16      BOARD:A24 BOARD:D25
+net CPU_WR_n     BOARD:A27 BOARD:D26
+
+## test latches, read by the CPU
+chip ICVT_74S287 74S287          # contents not assigned: which PROM file is this part is open
+chip ICVT_7404_3 7404            # 11 -> 10
+chip ICVT_7432_4 7432            # 4, 5 -> 6, drawn mirrored
+chip ICVT_7432_5 7432            # 9, 10 -> 8
+chip ICVT_7474_1 7474
+chip ICVT_7474_2 7474
+chip ICVT_74367_2 74367          # pin numbers fit the data sheet
+chip ICVT_7432_3 7432            # 1, 2 -> 3
+net CP_DOT       BOARD:C25 ICVT_7404_3.11          # C25 is VA1 on the CPU board's trace (V4)
+net CP_DOT'      ICVT_7404_3.10 ICVT_74S287.13 [36]   # labelled "CP DOT" though inverted (V6)
+net GND          ICVT_74S287.14
+net BIT_0        [39] ICVT_74S287.5                # "BIT 0" (zero drawn slashed)
+net MYCAR        [37] ICVT_7432_5.10
+net -            [45] ICVT_7432_5.9
+net -            ICVT_7432_5.8 ICVT_74S287.6 ICVT_7432_4.4
+net -            [38] ICVT_7432_4.5
+net -            ICVT_7432_4.6 ICVT_74S287.15
+net -            [40] ICVT_74S287.7
+net -            [41] ICVT_74S287.4
+net -            [42] ICVT_74S287.3
+net -            [43] ICVT_74S287.2
+net 1_2          [49'] BOARD ICVT_74S287.1         # "1/2"; [49] drawn twice (V5): the p11 one; no sheet drives it (Road's 1/2 V is on [44], U11)
+net -            ICVT_74S287.12 ICVT_7474_1.3
+net -            ICVT_74S287.11 ICVT_7474_1.11
+net -            ICVT_74S287.10 ICVT_7474_2.3
+net -            ICVT_74S287.9 ICVT_7474_2.11
+net VCC          ICVT_7474_1.2 ICVT_7474_1.12 ICVT_7474_2.2 ICVT_7474_2.12   # D: 1k to +5
+net OPEN         ICVT_7474_1.4 ICVT_7474_1.10 ICVT_7474_2.4 ICVT_7474_2.10   # /PRE: not drawn
+net RESET_TEST   [35] ICVT_7474_1.1 ICVT_7474_1.13 ICVT_7474_2.1 ICVT_7474_2.13
+net -            ICVT_7474_1.5 ICVT_74367_2.2
+net -            ICVT_7474_1.9 ICVT_74367_2.4
+net -            ICVT_7474_2.5 ICVT_74367_2.6
+net -            ICVT_7474_2.9 ICVT_74367_2.12
+net -            [54] ICVT_74367_2.14
+net OPEN         ICVT_74367_2.10                   # a short stub, no destination (V8)
+# "R uP" with a bar over R (micro-P read): the CPU's /RD; also display connector pin 27
+net R_UP_n       BOARD:A25 ICVT_7432_3.1 BOARD:D27
+net CS7_n        [46] ICVT_7432_3.2                # "CS7" with a bar over C
+net -            ICVT_7432_3.3 ICVT_74367_2.1 ICVT_74367_2.15
+
+## sync
+net SYNC         BOARD:C45 BOARD:VIDEO5            # to the video output connector

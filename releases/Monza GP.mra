@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<misterromdescription>
+  <name>Monza GP</name>
+  <setname>monzagp</setname>
+  <rbf>MonzaGP</rbf>
+  <year>1981</year>
+  <manufacturer>Olympia</manufacturer>
+  <category>Racing</category>
+  <rotation>vertical (ccw)</rotation>
+  <buttons names="Accelerate,Gear,Start,Coin,Scoreboard" default="A,B,Start,Select,Y" />
+  <!-- The order is scripts/monza_roms.py's SOCKETS table, 18,944 bytes, then
+       the sound board's note PROM, Monaco GP's. Which file sits in which
+       socket is a working choice: no drawing prints it. -->
+  <rom index="0" zip="monzagp.zip" md5="None">
+    <!-- the program -->
+    <part name="12.6a" crc="35715718" />
+    <part name="13.7a" crc="4e16bb68" />
+    <part name="14.8a" crc="16a1b36c" />
+    <part name="15.9a" crc="ee6d9cc6" />
+    <!-- characters: an empty socket, the two files with the MONZA G.P. logo, an empty socket -->
+    <part repeat="1024">FF</part>
+    <part name="10.7d" crc="d2bedd67" />
+    <part name="11.8d" crc="47607a83" />
+    <part repeat="1024">FF</part>
+    <!-- the road -->
+    <part name="5.9f" crc="5abd1ef6" />
+    <part name="4.10f" crc="a426a371" />
+    <part name="3.12f" crc="e5591074" />
+    <part name="2.13f" crc="1943122f" />
+    <part name="1.9c" crc="005d5fed" />
+    <part name="74s287.2" crc="a5488f72" />
+    <part name="63s140.5" crc="82c92620" />
+    <!-- my car -->
+    <part name="8.1f" crc="99ce2753" />
+    <part name="7.3f" crc="08f29f60" />
+    <part name="6.4f" crc="934d2070" />
+    <part name="63s140.4" crc="b89961a3" />
+    <!-- the other cars -->
+    <part name="9.10j" crc="474ab63f" />
+    <part name="63s140.6" crc="8274f838" />
+    <part name="74s287.7" crc="3248ba56" />
+    <!-- video test -->
+    <part name="63s140.3" crc="eebbe52a" />
+    <!-- sound sheet D-5: Monza's own PROM is not dumped; Monaco GP's -->
+    <part name="prm40.ic21" zip="monacogp.zip" crc="87d12d57" />
+    <!-- STAND-IN: six bytes of 74s287.2 that look like a bad dump or a bad
+         chip (scripts/monza_roms.py, PATCHES). -->
+    <patch offset="0x3408">06 08 06 08 06 02</patch>
+  </rom>
+  <!-- Byte 0: the CPU board's switches, a closed contact is 0.
+       Byte 1: the sound board's own switches, as on Monaco GP. -->
+  <switches default="7F,00" base="16" page_id="1" page_name="Switches">
+    <dip name="Left coin credit (1)" bits="0" ids="On,Off" />
+    <dip name="Left coin credit (2)" bits="1" ids="On,Off" />
+    <dip name="Right coin credit (1)" bits="2" ids="On,Off" />
+    <dip name="Right coin credit (2)" bits="3" ids="On,Off" />
+    <dip name="Difficulty (1)" bits="4" ids="On,Off" />
+    <dip name="Difficulty (2)" bits="5" ids="On,Off" />
+    <dip name="Back sound in front mix" bits="8" ids="On,Off" />
+    <dip name="Louder explosion" bits="9" ids="Off,On" />
+  </switches>
+  <nvram index="2" size="256" />
+</misterromdescription>

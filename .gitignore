@@ -1,0 +1,16 @@
+build/
+__pycache__/
+*.vcd
+*.fst
+*.bin
+*.hex
+*.rom
+*.zip
+*.rbf
+!releases/*.rbf
+db/
+incremental_db/
+output_files/
+build_id.v
+*.qws
+c5_pin_model_dump.txt

@@ -1,0 +1,18 @@
+# Monza GP (Olympia, 1980), "LOGIC BOARD", four sheets: Video & Test (VT),
+# Road (ROAD), My Car (MC), Other Car (OC). Schematic:
+# monzagp_manualandschematics.pdf,
+# PDF pages 10-17. Format and wire names: docs/NET_NAMES.md.
+#
+# No IC numbers are printed on these sheets. Chips carry the names of the
+# traces in monza/docs/trace/ (VT-7420-1 is ICVT_7420_1), and the drawing
+# does not say which gate sections share a package: a gate drawn on its own
+# is declared as its own chip, a box drawn with several sections ("74 32")
+# as one. The chip list counts drawn symbols, not packages.
+#
+# Sheets are joined by their numbered interconnection pads [n], not by
+# labels. The board's ports are connector A (A<n>), connector C (C<n>), the
+# video output connector (VIDEO<n>, pins counted from the left), the display
+# connector (D<n>, counted from the left) and the parts not modelled (EXT).
+
+board logic
+sheets VT ROAD MC OC

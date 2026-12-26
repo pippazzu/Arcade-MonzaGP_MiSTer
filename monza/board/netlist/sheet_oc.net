@@ -1,0 +1,319 @@
+# Monza GP logic board, sheet 4 of 4: OTHER CAR (PDF pages 16-17).
+# Trace: monza/docs/trace/OTHER_CAR_TRACE.md, checked in a
+# second reading (it agrees on every
+# net it re-read). The trace's "Unresolved" items are cited as U<n>.
+#
+# Kept out of the netlist, as unmodelled parts EXT:, with the reason:
+#   OC_U1  OC-7408-3's output, drawn on the bit-8 preload net together with
+#          the three-state outputs of OC-74173-1/-2 (U1). The format holds
+#          several drivers on one wire only when all are three-state.
+#   OC_U3  OC-7408-2, labelled 7408 but drawn with an output bubble, three
+#          lines on its two inputs (U3).
+#   OC_U8  the source of [56]-[59]. On this sheet each number is used twice
+#          (register strobes and adder inputs, U8), and the Road and My Car
+#          sheets drive these numbers with different signals. The two uses on
+#          this sheet are joined, as drawn, and written [56'']-[59'']: they
+#          join no other sheet's pad, since which sheet drives them is open.
+#   OC_RC1..4  the four 74LS14 RC oscillators' timing nodes (resistors,
+#          trimmer, capacitors): the gates are modelled, their inputs come
+#          from outside.
+# [70], [71], [72], [74] have no driver on the logic board: they are pads
+# whose name is not read (BOARD).
+#
+# Readings by elimination, as the trace has them: the 74283 pin drawn "9"
+# is A2 (3) (U2); OC-74174's output drawn "3" is 6Q (15) (U6); OC-7442's
+# unlabelled top pin is D (12) (U7); OC-7474-1's unlabelled bottom pin is CLK
+# (11) (U5). Labels P56-P59 ("pad 56"), FLAG, RCO8, PL0-PL7, PH0-PH3, AL1-AL4, AH1-AH4, OD1-OD8
+# and DB0_n-DB7_n are the trace's or made up; none is drawn.
+
+sheet OC
+
+## CPU-written registers on the inverted data bus [7]-[14]
+chip ICOC_74374_1 74374
+chip ICOC_74374_2 74374
+chip ICOC_74173_1 74173
+chip ICOC_74173_2 74173
+chip ICOC_74173_3 74173
+net DB0_n        [7]  ICOC_74374_1.3  ICOC_74374_2.3  ICOC_74173_1.14 ICOC_74173_3.14
+net DB1_n        [8]  ICOC_74374_1.4  ICOC_74374_2.4  ICOC_74173_1.13 ICOC_74173_3.13
+net DB2_n        [9]  ICOC_74374_1.7  ICOC_74374_2.7  ICOC_74173_1.12 ICOC_74173_3.12
+net DB3_n        [10] ICOC_74374_1.8  ICOC_74374_2.8  ICOC_74173_1.11 ICOC_74173_3.11
+net DB4_n        [11] ICOC_74374_1.13 ICOC_74374_2.13 ICOC_74173_2.14
+net DB5_n        [12] ICOC_74374_1.14 ICOC_74374_2.14 ICOC_74173_2.13
+net DB6_n        [13] ICOC_74374_1.17 ICOC_74374_2.17 ICOC_74173_2.12
+net DB7_n        [14] ICOC_74374_1.18 ICOC_74374_2.18 ICOC_74173_2.11
+net P56          EXT:OC_U8 [56''] ICOC_74374_1.11 ICOC_7427_2.13       # [56] drawn twice here, both inputs (U8)
+net P57          EXT:OC_U8 [57''] ICOC_74173_1.7 ICOC_74173_2.7 ICOC_74283_2.6   # strobe and adder B1 (U8)
+net P58          EXT:OC_U8 [58''] ICOC_74374_2.11 ICOC_74283_2.2       # strobe and adder B2 (U8)
+net P59          EXT:OC_U8 [59''] ICOC_74173_3.7 ICOC_74283_2.15       # strobe and adder B3 (U8)
+net GND          ICOC_74173_1.15 ICOC_74173_1.9 ICOC_74173_1.10 ICOC_74173_2.15 ICOC_74173_2.9 ICOC_74173_2.10
+net GND          ICOC_74173_3.15 ICOC_74173_3.9 ICOC_74173_3.10
+net GND          ICOC_74173_1.2 ICOC_74173_2.2 ICOC_74173_3.1 ICOC_74173_3.2
+net -            ICOC_7432_1.6 ICOC_74173_1.1                # probable (route)
+net -            ICOC_7400_1.3 ICOC_74173_2.1 ICOC_7408_1.9   # probable (route)
+# the low-byte preload bus: OC-74374-1 when FLAG is high, -2 when it is low
+net PL0          ICOC_74374_1.2  ICOC_74374_2.2  ICOC_74161_1.3
+net PL1          ICOC_74374_1.5  ICOC_74374_2.5  ICOC_74161_1.4
+net PL2          ICOC_74374_1.6  ICOC_74374_2.6  ICOC_74161_1.5
+net PL3          ICOC_74374_1.9  ICOC_74374_2.9  ICOC_74161_1.6
+net PL4          ICOC_74374_1.12 ICOC_74374_2.12 ICOC_74161_2.3
+net PL5          ICOC_74374_1.15 ICOC_74374_2.15 ICOC_74161_2.4
+net PL6          ICOC_74374_1.16 ICOC_74374_2.16 ICOC_74161_2.5
+net PL7          ICOC_74374_1.19 ICOC_74374_2.19 ICOC_74161_2.6
+# the high-nibble preload bus; bit 0 also has OC-7408-3's output on the drawing (U1)
+net PH0          ICOC_74173_1.3 ICOC_74173_2.3 ICOC_74161_3.3
+net PH1          ICOC_74173_1.4 ICOC_74173_2.4 ICOC_74161_3.4
+net PH2          ICOC_74173_1.5 ICOC_74173_2.5 ICOC_74161_3.5
+net PH3          ICOC_74173_1.6 ICOC_74173_2.6 ICOC_74161_3.6
+net -            ICOC_74173_3.3 ICOC_7408_3.5
+net -            ICOC_74173_3.5 ICOC_7400_3.5
+net -            ICOC_74173_3.6 ICOC_7427_3.5               # probable
+# OC-74173-3 2Q (4) is not drawn
+
+## FLAG
+chip ICOC_7474_1 7474            # second half: 8, 9, 12 and an unnumbered pin read as 11
+chip ICOC_7404_3 7404            # 11 -> 10
+chip ICOC_7427_2 7427            # 1, 2, 13 -> 12
+chip ICOC_7400_3 7400            # 4, 5 -> 6
+chip ICOC_7408_3 7408            # 4, 5 -> 6, pointing down
+chip ICOC_7427_3 7427            # 3, 4, 5 -> 6
+net -            ICOC_7400_3.6 ICOC_7474_1.12 ICOC_7420_2.9  # to the 7420 probable
+net OPEN         ICOC_7474_1.10 ICOC_7474_1.13             # /PR, /CLR: not drawn
+net FLAG         ICOC_7474_1.9 ICOC_74374_2.1 ICOC_7408_3.4 ICOC_7400_1.1 ICOC_7427_3.3 ICOC_74191_5.11 ICOC_74125_2.2   # probable (long runs)
+# /FLAG; to OC-74153-2 A across a faint stretch (U10)
+net FLAG_n       ICOC_7474_1.8 ICOC_6300_1.15 ICOC_7432_1.4 ICOC_74374_1.1 ICOC_7432_4.10 ICOC_74153_2.14
+net -            [61] ICOC_74283_1.6 ICOC_7404_3.11          # [61] joins by a tee without a dot (U9)
+net -            ICOC_7404_3.10 ICOC_7427_2.1
+net GND          ICOC_7427_2.2 ICOC_7427_3.4
+net -            ICOC_7427_2.12 ICOC_7400_3.4
+net -            ICOC_7408_3.6 EXT:OC_U1                    # on the bit-8 preload net as drawn (U1); the join re-read clear on 2026-12-12 (monza/docs/LOGIC_OPEN_READING.md), still kept apart as above
+net -            ICOC_7427_3.6 ICOC_74153_2.2 ICOC_2708.2    # probable; the 2708 row faint (U10)
+
+## 12-bit counter
+chip ICOC_74161_1 74161
+chip ICOC_74161_2 74161
+chip ICOC_74161_3 74161
+chip ICOC_7400_1 7400            # 1, 2 -> 3
+chip ICOC_7408_1 7408            # 9, 10 -> 8, pointing left
+chip ICOC_7432_1 7432            # 4, 5 -> 6
+net -            [3] ICOC_74161_1.2 ICOC_74161_2.2 ICOC_74161_3.2 ICOC_74107.12 ICOC_74107.9   # to the 74107 probable (seam)
+# [2], read as OC-7474-1's clock (U5); probable
+net -            [2] ICOC_74161_1.9 ICOC_74161_2.9 ICOC_7408_1.10 ICOC_7474_1.11
+net -            ICOC_7408_1.8 ICOC_74161_3.9
+net OPEN         ICOC_74161_1.10 ICOC_74161_1.7 ICOC_74161_2.7 ICOC_74161_3.7   # not drawn (U15)
+net OPEN         ICOC_74161_1.1 ICOC_74161_2.1 ICOC_74161_3.1                   # /CLR: not drawn (U15)
+net -            ICOC_74161_1.15 ICOC_74161_2.10
+net RCO8         ICOC_74161_2.15 ICOC_74161_3.10 ICOC_7400_1.2 ICOC_7432_1.5
+net -            ICOC_74161_1.14 ICOC_74153_1.14              # bit 0
+net -            ICOC_74161_1.13 ICOC_74153_1.2 ICOC_7404_2.5 # bit 1
+net -            ICOC_74161_1.12 ICOC_2708.1                  # bit 2
+net -            ICOC_74161_1.11 ICOC_7404_1.1 ICOC_2708.23   # bit 3
+net -            ICOC_74161_2.14 ICOC_2708.22 ICOC_7400_2.10  # bit 4
+net -            ICOC_74161_2.13 ICOC_6300_1.5 ICOC_74153_2.3 ICOC_74153_2.4   # bit 5; to the 74153 probable (seam)
+net -            ICOC_74161_2.12 ICOC_6300_1.6                # bit 6
+net -            ICOC_74161_2.11 ICOC_6300_1.7                # bit 7
+net -            ICOC_74161_3.14 ICOC_6300_1.4                # bit 8
+net -            ICOC_74161_3.13 ICOC_6300_1.3                # bit 9
+net -            ICOC_74161_3.12 ICOC_6300_1.2                # bit 10
+net -            ICOC_74161_3.11 ICOC_6300_1.1                # bit 11
+
+## picture PROM and its latch
+chip ICOC_6300_1 6300
+chip ICOC_7442 7442
+chip ICOC_74174 74174
+chip ICOC_7404_1 7404            # 1 -> 2
+chip ICOC_7400_2 7400            # 9, 10 -> 8
+chip ICOC_7404_2 7404            # 5 -> 6, pointing left
+chip ICOC_7427_1 7427            # 9, 10, 11 -> 8
+chip ICOC_7410_1 7410            # 1, 2, 13 -> 12
+chip ICOC_7410_2 7410            # 3, 4, 5 -> 6
+net GND          ICOC_6300_1.14 ICOC_6300_1.13
+net -            ICOC_6300_1.12 ICOC_74174.3
+net -            ICOC_6300_1.11 ICOC_7442.15 ICOC_74174.4 ICOC_7427_1.9
+net -            ICOC_6300_1.10 ICOC_7442.14 ICOC_74174.6 ICOC_7427_1.10
+# O4: also the select of both 74257s; probable (seam)
+net -            ICOC_6300_1.9 ICOC_7442.13 ICOC_74174.11 ICOC_7427_1.11 ICOC_74257_1.1 ICOC_74257_2.1
+net -            ICOC_7420_1.6 ICOC_7442.12 ICOC_74174.13      # 7442 D by elimination (U7); probable
+net NC           ICOC_7442.1 ICOC_7442.2 ICOC_7442.9          # short stubs
+net -            ICOC_7442.3 ICOC_7410_1.2
+net -            ICOC_7442.4 ICOC_7410_1.13
+net -            ICOC_7442.5 ICOC_7410_2.3
+net -            ICOC_7442.6 ICOC_7410_2.4
+net -            ICOC_7442.7 ICOC_7410_2.5
+net OPEN         ICOC_7410_1.1                               # a bare stub (U14)
+net -            ICOC_7404_1.2 ICOC_7400_2.9
+net -            ICOC_7400_2.8 ICOC_74174.14                  # probable
+net -            ICOC_7404_2.6 ICOC_74174.9 ICOC_74374_3.11
+net OPEN         ICOC_74174.1                                # /CLR: not drawn
+net -            ICOC_74174.2 ICOC_6300_2.7 ICOC_7432_3.13
+net -            ICOC_74174.5 ICOC_6300_2.4
+net -            ICOC_74174.7 ICOC_6300_2.3
+net -            ICOC_74174.15 ICOC_6300_2.2                  # drawn "3", read as 6Q (U6)
+net -            ICOC_74174.10 ICOC_6300_2.1
+net -            ICOC_74174.12 ICOC_74153_1.1 ICOC_74153_1.15
+net -            ICOC_7427_1.8 ICOC_7432_4.9                  # probable (seam)
+
+## graphics EPROM, byte latch, pixel multiplexer, colour PROM
+chip ICOC_2708 2708
+chip ICOC_74374_3 74374
+chip ICOC_74153_1 74153
+chip ICOC_6300_2 6300
+chip ICOC_7432_2 7432            # 1, 2 -> 3
+chip ICOC_7432_3 7432            # 12, 13 -> 11
+net -            ICOC_74283_2.4  ICOC_2708.8      # A0; probable (seam), and A1-A5 the same
+net -            ICOC_74283_2.1  ICOC_2708.7
+net -            ICOC_74283_2.13 ICOC_2708.6
+net -            ICOC_74283_2.10 ICOC_2708.5
+net -            ICOC_74153_2.7  ICOC_2708.4
+net -            ICOC_74153_2.9  ICOC_2708.3
+net GND          ICOC_2708.20                                # /CS, with PGM
+net OD1          ICOC_2708.9  ICOC_74374_3.3
+net OD2          ICOC_2708.10 ICOC_74374_3.4
+net OD3          ICOC_2708.11 ICOC_74374_3.7
+net OD4          ICOC_2708.13 ICOC_74374_3.8
+net OD5          ICOC_2708.14 ICOC_74374_3.13
+net OD6          ICOC_2708.15 ICOC_74374_3.14
+net OD7          ICOC_2708.16 ICOC_74374_3.17
+net OD8          ICOC_2708.17 ICOC_74374_3.18
+net GND          ICOC_74374_3.1
+net -            ICOC_74374_3.2  ICOC_74153_1.3
+net -            ICOC_74374_3.5  ICOC_74153_1.4
+net -            ICOC_74374_3.6  ICOC_74153_1.5
+net -            ICOC_74374_3.9  ICOC_74153_1.6
+net -            ICOC_74374_3.12 ICOC_74153_1.13
+net -            ICOC_74374_3.15 ICOC_74153_1.12
+net -            ICOC_74374_3.16 ICOC_74153_1.11
+net -            ICOC_74374_3.19 ICOC_74153_1.10
+# 1Y and 2Y also go to OC-7408-2, not modelled (U3); A0 and A1 each have a
+# resistor (no value) to an unlabelled circle and 220p between them (U12)
+net -            ICOC_74153_1.7 ICOC_6300_2.5 [38] EXT:OC_U3
+net OC_BIT_1     ICOC_74153_1.9 ICOC_6300_2.6 EXT:OC_U3      # label made up; clear on the 2026-12-12 reading (was probable) (U3)
+net -            [53] ICOC_6300_2.15
+net BLU_VIDEO    [55] ICOC_6300_2.14
+net GND          ICOC_6300_2.13
+# colour outputs, each with a pull-up
+net ROSSO        ICOC_6300_2.12 [49]
+net VERDE        ICOC_6300_2.11 [51]
+net BLU          ICOC_6300_2.10 [52]
+net -            ICOC_6300_2.9 ICOC_7432_2.1
+net ROSSO        ICOC_7432_2.3 [50]
+net -            EXT:OC_U3 ICOC_7432_3.12                    # OC-7408-2's output (U3)
+net -            ICOC_7432_3.11 [48]                         # its arrow is drawn inward (U4)
+
+## the 2708's A4-A5 and the light oscillator
+chip ICOC_74153_2 74153
+chip ICOC_74161_4 74161          # drawn rotated
+chip ICOC_LS14_1 7414            # 9 -> 8
+net CP_RUOTE     ICOC_74161_4.14 [73] ICOC_74153_2.6          # "CP RUOTE"; to the 74153 probable (long run)
+net -            ICOC_74161_4.13 ICOC_74153_2.5 ICOC_74153_2.12 ICOC_74153_2.13   # probable
+net GND          ICOC_74153_2.10 ICOC_74153_2.1 ICOC_74153_2.15
+net VCC          ICOC_74153_2.11
+net -            BOARD [74] ICOC_74161_4.2                     # no driver on the logic board
+net OPEN         ICOC_74161_4.1 ICOC_74161_4.9 ICOC_74161_4.7 ICOC_74161_4.10   # not drawn (U15)
+net -            EXT:OC_RC1 ICOC_LS14_1.9      # 100u to ground, 470R and a 1k trimmer from pin 8
+net -            ICOC_LS14_1.8 [54] ICOC_7432_2.2
+
+## adders: the 2708's A0-A3 and a test for 1111
+chip ICOC_74283_1 74283          # high nibble (left)
+chip ICOC_74283_2 74283          # low nibble (right)
+chip ICOC_7420_1 7420            # 1, 2, 4, 5 -> 6, pointing up
+net -            [60] ICOC_74283_2.11
+net -            [62] ICOC_74283_1.2
+net -            [63] ICOC_74283_1.15
+net -            [64] ICOC_74283_1.11 ICOC_74157.1
+net GND          ICOC_74283_2.7                              # C0, drawn "7"
+net -            ICOC_74283_2.9 ICOC_74283_1.7               # carry, drawn "9" -> "7"
+net -            ICOC_74283_1.4  ICOC_7420_1.1
+net -            ICOC_74283_1.1  ICOC_7420_1.2
+net -            ICOC_74283_1.13 ICOC_7420_1.4
+net -            ICOC_74283_1.10 ICOC_7420_1.5
+# A inputs: a 74257 or a 74125 drives each; A1 of the high adder also has a pull-up
+net AL1          ICOC_74257_1.4  ICOC_74125_1.3  ICOC_74283_2.5   # weak dot (U13)
+net AL2          ICOC_74257_1.7  ICOC_74125_1.6  ICOC_74283_2.3   # pin drawn "9", read as A2 (U2)
+net AL3          ICOC_74257_1.9  ICOC_74125_1.8  ICOC_74283_2.14
+net AL4          ICOC_74257_1.12 ICOC_74125_1.11 ICOC_74283_2.12
+net -            ICOC_74257_2.4  ICOC_74283_1.5
+net AH2          ICOC_74257_2.7  ICOC_74125_2.3  ICOC_74283_1.3   # pin drawn "9" (U2)
+net AH3          ICOC_74257_2.9  ICOC_74125_2.8  ICOC_74283_1.14
+net AH4          ICOC_74257_2.12 ICOC_74125_2.11 ICOC_74283_1.12  # across a short gap (U13)
+
+## multiplexers and buffers onto the adders
+chip ICOC_74257_1 74257
+chip ICOC_74257_2 74257
+chip ICOC_74125_1 74125
+chip ICOC_74125_2 74125          # sections 1, 3, 4 drawn
+chip ICOC_7432_4 7432            # 9, 10 -> 8
+chip ICOC_7404_4 7404            # 9 -> 8
+net -            ICOC_7432_4.8 ICOC_7404_4.9 ICOC_74257_1.15 ICOC_74257_2.15
+net -            ICOC_7404_4.8 ICOC_74125_1.1 ICOC_74125_1.4 ICOC_74125_1.10 ICOC_74125_1.13 ICOC_74125_2.1 ICOC_74125_2.10 ICOC_74125_2.13
+net GND          ICOC_74125_2.12
+net OPEN         ICOC_74125_2.9                              # 3A: not drawn (U16)
+net -            ICOC_74191_2.3 ICOC_74257_1.2
+net -            ICOC_74191_2.2 ICOC_74257_1.5
+net -            ICOC_74191_2.6 ICOC_74257_1.11
+net -            ICOC_74191_2.7 ICOC_74257_1.14
+net -            ICOC_74191_1.3 ICOC_74257_1.3
+net -            ICOC_74191_1.2 ICOC_74257_1.6
+net -            ICOC_74191_1.6 ICOC_74257_1.10
+net -            ICOC_74191_1.7 ICOC_74257_1.13
+net -            ICOC_74191_4.3 ICOC_74257_2.2
+net -            ICOC_74191_4.2 ICOC_74257_2.5
+net -            ICOC_74191_4.6 ICOC_74257_2.11
+net -            ICOC_74191_4.7 ICOC_74257_2.14
+net -            ICOC_74191_3.3 ICOC_74257_2.3
+net -            ICOC_74191_3.2 ICOC_74257_2.6
+net -            ICOC_74191_3.6 ICOC_74257_2.10
+net -            ICOC_74191_3.7 ICOC_74257_2.13
+net -            ICOC_74191_5.3 ICOC_74125_1.2
+net -            ICOC_74191_5.2 ICOC_74125_1.5
+net -            ICOC_74191_5.6 ICOC_74125_1.9
+net -            ICOC_74191_5.7 ICOC_74125_1.12
+
+## free-running counters and their direction
+chip ICOC_74191_1 74191
+chip ICOC_74191_2 74191
+chip ICOC_74191_3 74191
+chip ICOC_74191_4 74191
+chip ICOC_74191_5 74191
+chip ICOC_LS14_2 7414            # 1 -> 2
+chip ICOC_LS14_3 7414            # 3 -> 4
+chip ICOC_LS14_4 7414            # 5 -> 6
+chip ICOC_74107 74107
+chip ICOC_74157 74157
+chip ICOC_7474_2 7474            # first half: 2, 3, 5, 6
+chip ICOC_7408_4 7408            # 1, 2 -> 3, pointing left
+chip ICOC_7408_5 7408            # 4, 5 -> 6, pointing left
+chip ICOC_7420_2 7420            # 9, 10, 12, 13 -> 8, pointing left
+net -            EXT:OC_RC2 ICOC_LS14_2.1    # 20u to ground, 1k from pin 2
+net -            EXT:OC_RC3 ICOC_LS14_3.3    # 10u, 1k from pin 4
+net -            EXT:OC_RC4 ICOC_LS14_4.5    # 10u, 1k from pin 6
+net -            ICOC_LS14_2.2 ICOC_74191_1.14
+net -            ICOC_LS14_3.4 ICOC_74191_2.14
+net -            ICOC_LS14_4.6 ICOC_74191_5.14
+net -            ICOC_74191_1.13 ICOC_74191_3.14
+net -            ICOC_74191_2.13 ICOC_74191_4.14
+net GND          ICOC_74191_1.4 ICOC_74191_2.4 ICOC_74191_3.4 ICOC_74191_4.4 ICOC_74191_5.4
+net OPEN         ICOC_74191_1.11 ICOC_74191_2.11 ICOC_74191_3.11 ICOC_74191_4.11   # /LOAD: not drawn
+net OPEN         ICOC_74191_1.15 ICOC_74191_1.1 ICOC_74191_1.10 ICOC_74191_1.9 ICOC_74191_2.15 ICOC_74191_2.1 ICOC_74191_2.10 ICOC_74191_2.9
+net OPEN         ICOC_74191_3.15 ICOC_74191_3.1 ICOC_74191_3.10 ICOC_74191_3.9 ICOC_74191_4.15 ICOC_74191_4.1 ICOC_74191_4.10 ICOC_74191_4.9
+net OPEN         ICOC_74191_5.15 ICOC_74191_5.1 ICOC_74191_5.10 ICOC_74191_5.9   # data: not drawn (U17)
+net -            ICOC_74107.3 ICOC_74191_1.5 ICOC_74191_3.5
+net -            ICOC_74107.5 ICOC_74191_2.5 ICOC_74191_4.5
+net -            ICOC_74191_5.12 ICOC_7474_2.3
+net -            ICOC_7474_2.6 ICOC_7474_2.2                 # a toggle
+net -            ICOC_7474_2.5 ICOC_74191_5.5
+net OPEN         ICOC_7474_2.1 ICOC_7474_2.4                 # /CLR, /PR: not drawn
+net OPEN         ICOC_74107.13 ICOC_74107.10                 # /CLR: not drawn
+net -            ICOC_74157.4  ICOC_74107.1
+net -            ICOC_74157.7  ICOC_74107.4
+net -            ICOC_74157.9  ICOC_74107.8
+net -            ICOC_74157.12 ICOC_74107.11
+net GND          ICOC_74157.3 ICOC_74157.5 ICOC_74157.10 ICOC_74157.14 ICOC_74157.15
+net -            ICOC_7408_4.3 ICOC_74157.2 ICOC_74157.6      # probable
+net -            ICOC_7408_5.6 ICOC_74157.11 ICOC_74157.13    # probable
+net -            ICOC_7410_2.6 ICOC_7408_4.1                  # probable (long run)
+net -            ICOC_7410_1.12 ICOC_7408_5.4                 # probable (long run)
+net -            ICOC_7420_2.8 ICOC_7408_4.2 ICOC_7408_5.5
+net -            BOARD [72] ICOC_7420_2.10                    # no driver on the logic board
+net -            BOARD [71] ICOC_7420_2.12
+net -            BOARD [70] ICOC_7420_2.13

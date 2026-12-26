@@ -1,0 +1,218 @@
+# Monza GP display board (PDF pages 18-19): the score RAM (5101) and the
+# LED digit scan. Trace: monza/docs/trace/DISPLAY_TRACE.md, checked in a
+# second reading. The trace's "Unresolved" items are cited as D<n>, its notes as N<n>.
+#
+# IC numbers are printed except on the gate sections; those carry made-up
+# names ICLS32_a.. (74LS32), ICLS08_a.., ICLS20_a/_b, ICLS14_a..d, and
+# ICLS04_a for the 74LS04 section 11 -> 10 (it may be IC16's fifth section:
+# not drawn). The 5101's number reads "0" (D7).
+#
+# The pads have no names or numbers: they are BOARD pads with the labels
+# drawn beside them (A0-A7; D0-D4 into the board; D0'-D5' out of it; /R,
+# /CS6, /W). The segment and position outputs are unlabelled arrows: their
+# labels SEG5_a .. SEG8_g and POS0-POS6 are made up.
+#
+# Not modelled: the two Schmitt RC oscillators and the power-good divider
+# (their timing nodes are inputs EXT:DISP_RC1, DISP_RC2, DISP_PWR); the
+# battery and diodes on the 5101's supply; the TIP115 and PNP drivers, whose
+# base wires start in empty space (D4); the 5101's battery backing (the cell
+# starts empty).
+
+sheet DISP
+
+## CPU access: strobes and the write lock
+chip ICLS32_a 7432               # 1, 2 -> 3
+chip ICLS32_b 7432               # 4, 5 -> 6
+chip ICLS32_c 7432               # 12, 13 -> 11
+chip ICLS32_d 7432               # 9, 10 -> 8
+chip ICLS08_a 7408               # 9, 10 -> 8
+chip ICLS08_b 7408               # 4, 5 -> 6
+chip ICLS08_c 7408               # 1, 2 -> 3
+chip IC17 7474                   # first half: write-enable latch; second half: blink divider
+net R_n          BOARD ICLS32_a.1                    # "R" with a bar (CPU read)
+net CS6_n        BOARD ICLS32_a.2 ICLS32_b.4         # "CS6" with a bar; no CS6 on the CPU sheet (D5)
+net W_n          BOARD ICLS32_b.5                    # "W" with a bar (CPU write)
+net RDS          ICLS32_a.3 IC13.1 IC13.15 ICLS08_c.1
+net WRS          ICLS32_b.6 ICLS08_c.2 IC17.3 ICLS32_d.9
+net -            ICLS08_c.3 ICLS32_c.12             # ACC
+net WEN          IC17.6 ICLS32_c.13 ICLS32_d.10
+net S            ICLS32_c.11 IC18.1 IC19.1 ICLS08_a.10
+net RW           ICLS32_d.8 IC0.20
+# 5101 /CE1. A pencil note says "pin 19 cut from pin 8 of the 7408" (N2): the
+# drawing is followed here.
+net -            ICLS08_a.8 IC0.19
+net D4           BOARD IC17.2                         # D4 into the board
+net OPEN         IC17.4                              # /PR: not drawn
+net PWROK        ICLS14_c.6 IC0.17 IC17.1            # probable (seam)
+
+## score RAM and its address multiplexers
+chip IC0 5101                    # number read "0" (D7)
+chip IC18 74157
+chip IC19 74157
+chip IC16 7404
+net GND          IC18.15 IC19.15 IC19.3 IC19.6 IC19.10 IC0.18
+# The address order is reversed: CPU A0 reaches RAM A7 ... A7 reaches A0
+net A0           BOARD IC18.2
+net A1           BOARD IC18.5
+net A2           BOARD IC18.11
+net A3           BOARD IC18.14
+net A4           BOARD IC19.2
+net A5           BOARD IC19.5
+net A6           BOARD IC19.11                        # see D9
+net A7           BOARD IC19.14
+net -            IC18.4  IC0.7
+net -            IC18.7  IC0.6
+net -            IC18.9  IC0.5
+net -            IC18.12 IC0.21
+net -            IC19.4  IC0.1
+net -            IC19.7  IC0.2
+net -            IC19.9  IC0.3
+net -            IC19.12 IC0.4
+net D0           BOARD IC0.9                          # D0 into the board
+net D1           BOARD IC0.11
+net D2           BOARD IC0.13
+net D3           BOARD IC0.15
+net -            IC0.10 IC16.1
+net -            IC0.12 IC16.3
+net -            IC0.14 IC16.5
+net -            IC0.16 IC16.9
+# /DO1-/DO4. /DO1's row crosses the 74175 pin-13 bus without a dot and ends at
+# IC4 13 alone (D2).
+net DO1_n        IC16.2 IC13.2 IC4.13
+net DO2_n        IC16.4 IC13.4 IC1.12 IC2.12 IC3.12 IC4.12 IC10.12
+net DO3_n        IC16.6 IC13.6 IC1.5 IC2.5 IC3.5 IC4.5 IC10.5
+net DO4_n        IC16.8 IC13.10 IC1.4 IC2.4 IC3.4 IC4.4 IC10.4
+net OPEN         IC1.13 IC2.13 IC3.13 IC10.13        # the 4D bus: no source drawn (D2)
+
+## CPU read buffer
+chip IC13 74367
+net D0'          IC13.3 BOARD                         # D0 out of the board
+net D1'          IC13.5 BOARD
+net D2'          IC13.7 BOARD
+net D3'          IC13.9 BOARD
+net D4'          IC13.11 BOARD
+net D5'          IC13.13 BOARD
+net OPEN         IC13.14                             # a short stub
+# D6 out reaches IC13's edge with no pin number (D6); D7 out has no wire
+
+## scan counters, strobes and the position decoder
+chip ICLS14_a 7414               # 1 -> 2
+chip IC14 74161
+chip IC15 74161
+chip ICLS08_d 7408               # 12, 13 -> 11
+chip ICLS04_a 7404               # 11 -> 10
+chip ICLS20_a 7420               # 1, 2, 4, 5 -> 6
+chip IC9 7442
+chip IC12 7445
+net -            EXT:DISP_RC1 ICLS14_a.1     # 1k from pin 2, 1n to ground: an RC oscillator
+net OSC          ICLS14_a.2 IC14.2 ICLS20_a.1 ICLS20_a.2 ICLS20_a.4
+net OPEN         IC14.1 IC14.3 IC14.4 IC14.5 IC14.6 IC14.7 IC14.9 IC14.10   # not drawn
+net OPEN         IC15.1 IC15.3 IC15.4 IC15.5 IC15.6 IC15.7 IC15.9 IC15.10   # not drawn
+net -            IC14.14 IC9.15 IC18.13
+net -            IC14.13 IC9.14 IC18.10
+net -            IC14.12 ICLS08_d.12
+net -            IC14.11 ICLS08_d.13
+net M            ICLS08_d.11 ICLS04_a.11 ICLS20_a.5
+net K            ICLS04_a.10 IC15.2 ICLS08_a.9 ICLS08_b.4 IC13.12   # to IC15 probable (seam)
+net -            IC15.13 IC12.15 IC18.6 IC11.2       # probable (seam), and QC, QD, RCO the same
+net -            IC15.12 IC12.14 IC18.3 IC11.5
+net -            IC15.11 IC12.13 IC19.13 IC11.10
+net -            IC15.15 IC9.13
+net STB          ICLS20_a.6 IC9.12
+net GND          IC12.12
+net POS0         IC12.1 BOARD
+net POS1         IC12.2 BOARD
+net POS2         IC12.3 BOARD
+net POS3         IC12.4 BOARD
+net POS4         IC12.5 BOARD
+net POS5         IC12.6 BOARD
+net POS6         IC12.7 BOARD                        # the TIP115's base wire starts in line with it (D4)
+
+## digit latches, decoders and the blanking
+chip IC1 74175
+chip IC2 74175
+chip IC3 74175
+chip IC4 74175
+chip IC10 74175                  # compare latch
+chip IC5 7447
+chip IC6 7447
+chip IC7 7447
+chip IC8 7447
+net -            IC9.5 IC1.9
+net -            IC9.6 IC2.9
+net -            IC9.7 IC3.9
+net -            IC9.9 IC4.9
+net OPEN         IC1.1 IC2.1 IC3.1 IC4.1 IC10.1      # /CLR: not drawn
+net -            IC1.2  IC5.6
+net -            IC1.7  IC5.2
+net -            IC1.10 IC5.1
+net -            IC1.15 IC5.7
+net -            IC2.2  IC6.6
+net -            IC2.7  IC6.2
+net -            IC2.10 IC6.1
+net -            IC2.15 IC6.7
+net -            IC3.2  IC7.6
+net -            IC3.7  IC7.2
+net -            IC3.10 IC7.1
+net -            IC3.15 IC7.7
+net -            IC4.2  IC8.6
+net -            IC4.7  IC8.2
+net -            IC4.10 IC8.1
+net -            IC4.15 IC8.7
+# D1: IC9 Y0 and ICLS08_b's output are both drawn on the BLANK net. Neither is
+# kept: both go to the unmodelled junction EXT:DISP_D1, and BLANK's loads read
+# from it.
+net -            IC9.1 EXT:DISP_D1
+net -            ICLS08_b.6 EXT:DISP_D1
+net BLANK        EXT:DISP_D1 IC10.9 IC5.5 IC6.5 IC7.5 IC8.5
+net OPEN         IC5.3 IC5.4 IC6.3 IC6.4 IC7.3 IC7.4 IC8.3 IC8.4   # /LT, /BI: not drawn (D11)
+net SEG5_a       IC5.13 BOARD
+net SEG5_b       IC5.12 BOARD
+net SEG5_c       IC5.11 BOARD
+net SEG5_d       IC5.10 BOARD
+net SEG5_e       IC5.9 BOARD                         # labelled "a" on the drawing (D8)
+net SEG5_f       IC5.15 BOARD
+net SEG5_g       IC5.14 BOARD
+net SEG6_a       IC6.13 BOARD
+net SEG6_b       IC6.12 BOARD
+net SEG6_c       IC6.11 BOARD
+net SEG6_d       IC6.10 BOARD
+net SEG6_e       IC6.9 BOARD
+net SEG6_f       IC6.15 BOARD
+net SEG6_g       IC6.14 BOARD                        # the PNP's base wire starts in line with it (D4)
+net SEG7_a       IC7.13 BOARD
+net SEG7_b       IC7.12 BOARD
+net SEG7_c       IC7.11 BOARD
+net SEG7_d       IC7.10 BOARD
+net SEG7_e       IC7.9 BOARD
+net SEG7_f       IC7.15 BOARD
+net SEG7_g       IC7.14 BOARD
+net SEG8_a       IC8.13 BOARD
+net SEG8_b       IC8.12 BOARD
+net SEG8_c       IC8.11 BOARD
+net SEG8_d       IC8.10 BOARD
+net SEG8_e       IC8.9 BOARD
+net SEG8_f       IC8.15 BOARD
+net SEG8_g       IC8.14 BOARD
+
+## position compare and blink
+chip IC11 7486
+chip ICLS20_b 7420               # 9, 10, 12, 13 -> 8
+chip ICLS14_d 7414               # 9 -> 8, drawn right to left
+net -            IC10.7  IC11.1
+net -            IC10.10 IC11.4
+net -            IC10.15 IC11.9
+net -            IC11.3 ICLS20_b.9
+net -            IC11.6 ICLS20_b.10
+net -            IC11.8 ICLS20_b.12
+net -            IC17.8 IC17.12 ICLS20_b.13          # /Q2 to D2: a toggle
+net MATCH_n      ICLS20_b.8 ICLS08_b.5
+net -            EXT:DISP_RC2 ICLS14_d.9     # 470u to ground, 1k from pin 8: a slow RC oscillator
+net BLINK        ICLS14_d.8 IC17.11
+net OPEN         IC17.10 IC17.13                     # /PR2, /CLR2: not drawn
+
+## power good
+chip ICLS14_b 7414               # 3 -> 4
+chip ICLS14_c 7414               # 5 -> 6
+net -            EXT:DISP_PWR ICLS14_b.3     # node N: +12 through 2.2k, 1k and 10u to ground, a diode to +12
+net -            ICLS14_b.4 ICLS14_c.5

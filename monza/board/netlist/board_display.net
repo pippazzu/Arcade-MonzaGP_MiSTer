@@ -1,0 +1,5 @@
+# Monza GP display board (PDF pages 18-19), one sheet: DISP.
+# Format and wire names: docs/NET_NAMES.md ("Monza GP").
+
+board display
+sheets DISP

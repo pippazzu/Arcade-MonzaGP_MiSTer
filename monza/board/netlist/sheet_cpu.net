@@ -1,0 +1,372 @@
+# Monza GP C.P.U. & I/O board, "SHEET 1 OF 1" (PDF pages 6-9, one drawing
+# scanned in four strips). Trace: monza/docs/trace/CPU_IO_TRACE.md, which
+# includes the corrections of two more readings. The trace's "Unresolved" items are cited as U<n>.
+#
+# Chip names are the trace's IC list with "-" dropped, or written "_" where
+# the rest fits a designator: LATCH-ADR is ICLATCHADR, BUF-A1 ICBUF_A1, OR-a
+# ICOR_a, RAM-V3 ICRAM_V3, 74-B IC74B. A gate drawn on its own is its own chip.
+#
+# Pads: connector pads are BOARD:<connector><pad> (A21, C16, F6); the
+# unnumbered groups A1 and A2 are A1_<n> and A2_<n>, counted from the top
+# (the trace's A1.n, A2.n). Supply pads are not listed. Series resistors on
+# pads (100 ohm on A1, 33 ohm on F) are taken as wires; pull-ups are not
+# modelled (an open input reads high). Net labels are the trace's names where
+# it has them (DB0-DB7, VA0-VA9, VD0-VD7, P10-P27, A0-A5); the others are made
+# up and say so.
+#
+# Not modelled, as EXT parts whose wires end in board ports:
+#   CPU_Q4   the four boxes marked "1/4" (Q4-A..Q4-D): no type printed (U3)
+#   CPU_74A  the half 74LS74 "74-A", one of whose pins is drawn "7" (U7);
+#            its other pins join Q4-A only (5 -> Q4-A 8, 3 <- Q4-A 15)
+#   CPU_SW1  the DIP switch "SELECTOR" (a closed switch reads 0)
+#   CPU_PWR  the power-on capacitors on the CPU and CRTC resets
+#   CPU_XTAL the DP8350's crystal (no frequency printed, U4)
+#   CPU_MIX  the two 680 ohm resistors that join the video outputs to pad B2
+#   CPU_NT   a pin whose wire the trace did not follow ("not traced")
+#   CPU_UNC  a pin whose wire the trace marks uncertain
+#
+# Read on the scan for this file (2026-11-26; crops are zoom-3 pixels):
+# - DP8350 pin 10 runs to 74-B pin 13 (/CLR): right, up at p6 x~1582, then
+#   along p6 y~956 / p7 y~962 to 74-B 13, matched by the order of the rows
+#   23, 24, 18, 10 (p6 (1380,780,1785,1000) x2.5, p7 (0,760,420,1000) x2.5).
+#   The second reading (CPU_VIDEO_CHECK row 21) has the same. Probable.
+# - 74LS138 C (3) runs down to connector C37, G1 (6) down to C38; each has
+#   its 2.2k pull-up (p6 (880,1280,1010,1560) x3.5, p6 (820,1500,1100,2400)
+#   x2.5), as the second reading's rows 25-26. Probable.
+# - The character data bus VD0-VD7 (trace's names: VD0 is the top row) was
+#   read pin by pin (p6 (1300,1400,1785,1720) x2; p7 (380,1400,1160,1720)
+#   x2.2; p7 (1020,1440,1500,1740) x2.2; p7 (1140,1420,1560,1600) x2.5).
+#   RAM-V1, V3, V5 carry VD0-VD3 with I/O4 (11) on VD0 ... I/O1 (14) on VD3;
+#   RAM-V2, V4, V6 carry VD4-VD7 with 11 on VD4 ... 14 on VD7. The trace's
+#   RAM-V row has the pairs the other way round; its connector C4 rows agree
+#   with this reading. ROM-V1..V4: O1 (9) on VD7 ... O8 (17) on VD0. LATCH-V
+#   D1..D7 (4, 7, 8, 13, 14, 17, 18) on VD1..VD7; D0 (3) is on no row: its
+#   wire runs down to BUF-E pin 18 and nothing else. BUF-D Y1..Y8 (3..17) on
+#   VD7..VD0; BUF-E A1..A7 (2..16) on VD7..VD1. On the CPU side (p7
+#   (1020,1780,1500,2300) x1.6) BUF-D A1..A8 (2..18) and BUF-E Y1..Y8
+#   (3..17) are on the rows the trace names DB7..DB0 (p7 y 2108..2231).
+# - 2026-12-11: the video-side pins the trace left "not traced" were read on
+#   the scan (monza/docs/CPU_VIDEO_NT_READING.md); each changed net says so.
+
+sheet CPU
+
+## CPU, clock and reset
+chip ICCPU 8035
+chip ICINVCLK 7404               # 13 -> 12
+chip ICCNT 74161                 # divides the Dot Rate Clock for the CPU (U6)
+net VCC          ICCPU.5 ICCPU.7                      # /SS, EA: external program memory only
+net -            EXT:CPU_PWR ICCPU.4                  # /RESET: 1 uF to ground only
+net -            ICINVCLK.12 ICCPU.2                  # XTAL1; XTAL2 (3) not drawn
+net DRC          ICCRTC.23 ICCNT.2 EXT:CPU_Q4         # Dot Rate Clock; also Q4-A 7
+net -            ICCNT.13 ICINVCLK.13                 # QB
+net GND          ICCNT.4 ICCNT.5                      # B, C
+net OPEN         ICCNT.1 ICCNT.3 ICCNT.6 ICCNT.7 ICCNT.10    # /CLR, A, D, ENP, ENT: not drawn (U6)
+net NC           ICCNT.11 ICCNT.12 ICCNT.14
+net -            EXT:CPU_Q4 ICCNT.9                   # /LOAD from Q4-C 19; 470 pF to ground
+net -            ICCNT.15 EXT:CPU_Q4                  # RCO to Q4-C 3
+
+## program memory
+chip ICINVALE 7404               # 9 -> 8
+chip ICLATCHADR 74374
+chip ICROM0 2708                 # 000-3FF
+chip ICROM1 2708                 # 400-7FF
+chip ICROM2 2708                 # 800-BFF
+chip ICROM3 2708                 # C00-FFF
+chip ICDECROM 7442
+# ALE: 1 nF to ground and 1.5k to +5 not modelled; to Q4-C 2 probable
+net ALE          ICCPU.11 ICINVALE.9 BOARD:A28 EXT:CPU_Q4
+net -            ICINVALE.8 ICLATCHADR.11
+net GND          ICLATCHADR.1
+net DB0          ICCPU.12 ICBUFB.18 ICLATCHADR.3  ICROM0.9  ICROM1.9  ICROM2.9  ICROM3.9  ICBUF_A1.3  ICLATCH_A2.3  ICBUFSW.3  ICBUFD.18 ICBUFE.17 BOARD:A9  BOARD:C3
+net DB1          ICCPU.13 ICBUFB.16 ICLATCHADR.4  ICROM0.10 ICROM1.10 ICROM2.10 ICROM3.10 ICBUF_A1.5  ICLATCH_A2.4  ICBUFSW.5  ICBUFD.16 ICBUFE.15 BOARD:A10 BOARD:C4
+net DB2          ICCPU.14 ICBUFB.14 ICLATCHADR.7  ICROM0.11 ICROM1.11 ICROM2.11 ICROM3.11 ICBUF_A1.7  ICLATCH_A2.7  ICBUFSW.7  ICBUFD.14 ICBUFE.13 BOARD:A11 BOARD:C5
+net DB3          ICCPU.15 ICBUFB.12 ICLATCHADR.8  ICROM0.13 ICROM1.13 ICROM2.13 ICROM3.13 ICBUF_A1.9  ICLATCH_A2.8  ICBUFSW.9  ICBUFD.12 ICBUFE.11 BOARD:A18 BOARD:C6
+net DB4          ICCPU.16 ICBUFB.8 ICLATCHADR.13 ICROM0.14 ICROM1.14 ICROM2.14 ICROM3.14 ICBUF_A1.11 ICLATCH_A2.13 ICBUFSW.11 ICBUFD.8  ICBUFE.9  BOARD:A17 BOARD:C7
+net DB5          ICCPU.17 ICBUFB.6 ICLATCHADR.14 ICROM0.15 ICROM1.15 ICROM2.15 ICROM3.15 ICBUF_A1.13 ICLATCH_A2.14 ICBUFSW.13 ICBUFD.6  ICBUFE.7  BOARD:A16 BOARD:C8
+net DB6          ICCPU.18 ICBUFB.4 ICLATCHADR.17 ICROM0.16 ICROM1.16 ICROM2.16 ICROM3.16 ICBUF_A1.15 ICLATCH_A2.17 ICBUFSW.15 ICBUFD.4  ICBUFE.5  BOARD:A15 BOARD:C9
+net DB7          ICCPU.19 ICBUFB.2 ICLATCHADR.18 ICROM0.17 ICROM1.17 ICROM2.17 ICROM3.17 ICBUF_A1.17 ICLATCH_A2.18 ICBUFSW.17 ICBUFD.2  ICBUFE.3  BOARD:A14 BOARD:C11
+net A0           ICLATCHADR.2  ICBUFTL.2 ICROM0.8 ICROM1.8 ICROM2.8 ICROM3.8 BOARD:A8 ICMUXVA.2
+net A1           ICLATCHADR.5  ICBUFTL.4 ICROM0.7 ICROM1.7 ICROM2.7 ICROM3.7 BOARD:A7 ICMUXVA.5
+net A2           ICLATCHADR.6  ICBUFTL.6 ICROM0.6 ICROM1.6 ICROM2.6 ICROM3.6 BOARD:A6 ICMUXVA.11
+net A3           ICLATCHADR.9  ICBUFTL.8 ICROM0.5 ICROM1.5 ICROM2.5 ICROM3.5 BOARD:A5 ICMUXVA.14
+net A4           ICLATCHADR.12 ICBUFTL.12 ICROM0.4 ICROM1.4 ICROM2.4 ICROM3.4 BOARD:A4 ICBUFVA.2
+net A5           ICLATCHADR.15 ICROM0.3 ICROM1.3 ICROM2.3 ICROM3.3 BOARD:A3
+net -            ICLATCHADR.16 ICBUF_125B.9           # Q6 (probable)
+net -            ICLATCHADR.19 ICBUF_125B.12          # Q7 (probable)
+# U1: the program ROMs' A6 and A7 are drawn to 2102 DATA IN and connector A
+# pads 2 and 1, not to LATCH-ADR Q6/Q7. No driver is drawn on either net.
+net ROM_A6       ICROM0.2 ICROM1.2 ICROM2.2 ICROM3.2 ICRAM_B1.11 BOARD:A2
+net ROM_A7       ICROM0.1 ICROM1.1 ICROM2.1 ICROM3.1 ICRAM_B2.11 BOARD:A1
+# U2: the select is drawn on pin "21" and -5 V on "20" on all four program
+# ROMs. The data sheet has /CS on 20, as the video ROMs are drawn; the select
+# is put on 20 here (a drafting slip, the trace's reading).
+net -            ICDECROM.1 ICROM0.20
+net -            ICDECROM.2 ICROM1.20
+net -            ICDECROM.3 ICROM2.20
+net -            ICDECROM.4 ICROM3.20
+net GND          ICDECROM.12
+net NC           ICDECROM.5 ICDECROM.6 ICDECROM.7 ICDECROM.9 ICDECROM.10 ICDECROM.11
+net PSEN_n       ICCPU.9 ICDECROM.13 BOARD:A21
+net P20          ICCPU.21 ICBUFTL.14 ICROM0.23 ICROM1.23 ICROM2.23 ICROM3.23 BOARD:A12 ICBUFVA.4
+net P21          ICCPU.22 ICBUFTL.16 ICROM0.22 ICROM1.22 ICROM2.22 ICROM3.22 BOARD:A13 ICBUFVA.6
+net P22          ICCPU.23 ICBUFTL.18 ICDECROM.15 BOARD:A19 ICBUFVA.8
+net P23          ICCPU.24 ICBUF_125A.2 ICDECROM.14 BOARD:A20 ICBUFVA.12
+net P24          ICCPU.35 ICBUF_125A.5 ICBUFVA.14
+net P25          ICCPU.36 ICBUFVA.16
+net P26          ICCPU.37 ICBUFVA.18
+net NC           ICCPU.38                             # P27: not drawn
+
+## CPU-side I/O: connector A1 inputs, A2 latch, DIP switches, coins
+chip ICBUF_A1 81LS95
+chip ICOR_A2 7432                # 12, 13 -> 11
+chip ICLATCH_A2 74374
+chip ICBUFSW 81LS95
+net RD_n         ICCPU.8 ICBUF_A1.1 ICBUFSW.1 BOARD:A25 EXT:CPU_Q4   # also Q4-D 6
+net WR_n         ICCPU.10 ICOR_A2.12 ICOR_g.2 BOARD:A27 EXT:CPU_Q4   # also Q4-D 4; OR-g 2 at the same dot (2026-12-11 reading)
+net P13          ICCPU.30 ICBUF_A1.19 ICOR_A2.13
+net P14          ICCPU.31 ICBUFSW.19
+net -            BOARD:A1_1 ICBUF_A1.2
+net -            BOARD:A1_3 ICBUF_A1.4
+net -            BOARD:A1_5 ICBUF_A1.6
+net -            BOARD:A1_6 ICBUF_A1.8
+net -            BOARD:A1_7 ICBUF_A1.12
+net -            BOARD:A1_8 ICBUF_A1.14
+net -            BOARD:A1_9 ICBUF_A1.16
+net -            BOARD:A1_10 ICBUF_A1.18
+net -            ICOR_A2.11 ICLATCH_A2.11
+net GND          ICLATCH_A2.1
+net -            ICLATCH_A2.2  BOARD:A2_1
+net -            ICLATCH_A2.5  BOARD:A2_3
+net -            ICLATCH_A2.6  BOARD:A2_5
+net -            ICLATCH_A2.9  BOARD:A2_7
+net -            ICLATCH_A2.12 BOARD:A2_9
+net -            ICLATCH_A2.15 BOARD:A2_11
+net -            ICLATCH_A2.16 BOARD:A2_13
+net -            ICLATCH_A2.19 BOARD:A2_14
+net BF           BOARD:A2_12 BOARD:G7                 # audio, passed to connector G
+net DIP1         EXT:CPU_SW1 ICBUFSW.2                # SW1 pin 16
+net DIP2         EXT:CPU_SW1 ICBUFSW.4                # pin 15
+net DIP3         EXT:CPU_SW1 ICBUFSW.6                # pin 14
+net DIP4         EXT:CPU_SW1 ICBUFSW.8                # pin 13
+net DIP5         EXT:CPU_SW1 ICBUFSW.12               # pin 12
+net DIP6         EXT:CPU_SW1 ICCPU.1                  # pin 11 -> T0
+net DIP7         EXT:CPU_SW1 ICCPU.39                 # pin 10 -> T1; DIP 8 (pin 9) is a stub
+chip ICFF_C1 7474                # pins 1-6
+chip ICFF_C2 7474                # pins 1-6
+chip ICFF_C3 7474                # pins 8-13
+chip ICDRVMTR 7407
+net PROG         ICCPU.25 ICFF_C1.3 ICFF_C2.3 ICFF_C3.11   # pull-up of unread value
+net GND          ICFF_C1.2 ICFF_C2.2 ICFF_C3.12
+net OPEN         ICFF_C1.1 ICFF_C2.1 ICFF_C3.13       # /CLR: not drawn
+net NC           ICFF_C1.6 ICFF_C2.6 ICFF_C3.8        # /Q: not drawn
+net -            ICFF_C1.5 ICBUFSW.14
+net -            ICFF_C3.9 ICBUFSW.16
+net -            ICFF_C2.5 ICBUFSW.18
+net COIN_F6      BOARD:F6 ICFF_C1.4 ICDRVMTR.1 ICDRVMTR.3
+net COIN_F7      BOARD:F7 ICFF_C3.10 ICDRVMTR.5 ICDRVMTR.9
+net COIN_F2      BOARD:F2 ICFF_C2.4 ICDRVMTR.11 ICDRVMTR.13
+# coin meters: each pair of outputs is tied, 33 ohm to the pad, a 1N4002 to F1
+net MTR_F5       ICDRVMTR.2 ICDRVMTR.4 BOARD:F5
+net MTR_F4       ICDRVMTR.6 ICDRVMTR.8 BOARD:F4
+net MTR_F3       ICDRVMTR.10 ICDRVMTR.12 BOARD:F3
+
+## port-1 selects (Q4-D strobes 17 and 18: which is read and which write is U3)
+chip ICOR_a 7432                 # 9, 10 -> 8
+chip ICOR_b 7432                 # 12, 13 -> 11
+chip ICOR_c 7432                 # 1, 2 -> 3
+chip ICOR_d 7432                 # 4, 5 -> 6
+chip ICOR_e 7432                 # 9, 10 -> 8
+chip ICAND_a 7408                # 9, 10 -> 8
+chip ICAND_b 7408                # 12, 13 -> 11
+chip ICMUXROW 74157
+net P10          ICCPU.27 ICOR_a.10 ICMUXROW.3 ICOR_d.5
+net P11          ICCPU.28 ICOR_b.13 ICMUXROW.6
+net P12          ICCPU.29 ICOR_c.2 ICMUXROW.10 ICOR_e.10
+net P15          ICCPU.32 BOARD:A26
+net P16          ICCPU.33 BOARD:A24
+net P17          ICCPU.34 BOARD:A22
+net STB17        EXT:CPU_Q4 ICOR_d.4 ICOR_e.9        # Q4-D 17 (made-up label)
+net STB18        EXT:CPU_Q4 ICOR_a.9 ICOR_b.12 ICOR_c.1   # Q4-D 18 (made-up label)
+net -            ICOR_a.8 ICAND_a.9 ICBUFB.1          # BUF-B /G1 probable
+net -            ICOR_b.11 BOARD:C16
+net SEL_C        ICOR_c.3 ICAND_b.12 ICBUFD.1         # the p8 y~1609 branch is BUF-D /G1 (2026-12-11 reading) (made-up label)
+net SEL_D        ICOR_d.6 ICAND_a.10 BOARD:C43        # "43" is also printed on p7 at a supply pad tied to pad 28 and ground; that C3 group (32, 19, 2, 1, 43, 28) is power and not modelled (2026-12-13 reading) (made-up label)
+net -            ICOR_e.8 ICAND_b.13 ICBUFE.1
+net GND          ICMUXROW.2 ICMUXROW.5 ICMUXROW.11 ICMUXROW.15
+net -            ICMUXROW.7 BOARD:C41
+net G2A_V        ICMUXROW.9 ICDECV.4 BOARD:C39        # (made-up label) probable; the vertical through DEC-V /G2A ends at C39 (2026-12-11 reading)
+net NC           ICMUXROW.12                          # 4Y: not drawn
+net OPEN         ICMUXROW.13 ICMUXROW.14              # 4A, 4B: not drawn
+
+## CRT controller
+chip ICCRTC 8350
+net GND          ICCRTC.3                             # Refresh Control: rate f0
+net VCC          ICCRTC.5                             # Full/Half Row: full page
+net -            EXT:CPU_PWR ICCRTC.15                # /Reset: 22k and 1 uF
+net -            EXT:CPU_XTAL ICCRTC.22               # X1; X2 (21) through 560 ohm to the crystal
+net NC           ICCRTC.14 ICCRTC.25 ICCRTC.36        # Horizontal Sync, A11, A0: not drawn
+net -            ICCRTC.24 EXT:CPU_Q4                 # Latch Character Generator Address to Q4-B 9
+# A10..A1 (26..35): on the screen-RAM address bus, nets SA1-SA10 below
+
+## timing logic around the "1/4" parts
+chip IC74B 7474                  # second half: 8, 9, 11, 12, 13
+chip IC74C 7474                  # second half: 8, 11, 12
+chip ICOR_f 7432                 # 4, 5 -> 6
+chip ICOR_g 7432                 # 1, 2 -> 3
+net -            ICCRTC.10 IC74B.13                   # /Clear Line Counter to /CLR; clear, no other branch (2026-12-12 reading, monza/docs/CPU_LEFTOVERS_READING.md)
+net -            EXT:CPU_Q4 IC74B.11                  # Q4-B 13
+net OPEN         IC74B.10                             # /PR: not drawn
+net T74B         IC74B.8 IC74B.12 ICOR_f.5 IC74C.11 ICMUXROW.1   # a toggle; the branch down at p7 x~704 is MUX-ROW S (2026-12-11 reading) (made-up label)
+net Q74B         IC74B.9 ICOR_g.1 ICCRTC.37 EXT:CPU_Q4   # the line to the right is Q4-D 5 (probable, faint) (2026-12-11 reading); the run down and left onto p6 ends at the dot p6 (1359,1030): up to Q4-B 11, left and down into DP8350 37 (RAM Address Enable); probable, the p6/p7 seam by bundle order (2026-12-12 reading, monza/docs/CPU_LEFTOVERS_READING.md). The EXT:CPU_Q4 port stands for Q4-D 5 and Q4-B 11, whose directions are unknown (U3) (made-up label)
+net T74C         IC74C.8 IC74C.12 EXT:CPU_Q4          # a toggle; also Q4-C 1 (made-up label)
+net NC           IC74C.9                              # Q: not drawn
+net OPEN         IC74C.10 IC74C.13                    # /PR, /CLR: not drawn
+net -            ICCRTC.18 ICOR_f.4                   # /Load Video Shift Register
+net SH_LD        ICOR_f.6 ICSHIFTV.15 EXT:CPU_74A     # also 74-A's pin drawn "7" (U7)
+net -            EXT:CPU_Q4 ICSHIFTV.7                # Q4-A 16
+net -            EXT:CPU_Q4 ICLATCHV.11               # Q4-B 14
+
+## video out
+chip ICLATCHV 74374
+chip ICSHIFTV 74166
+chip ICINVVID 7404               # 1 -> 2; the input is drawn "7"
+chip ICINV_10 7404               # 11 -> 10
+chip ICAND3_a 7411               # 3, 4, 5 -> 6; inputs 4 and 5 are unlabelled (taken in drawn order)
+chip ICAND3_b 7411               # 9, 10, 11 -> 8
+net GND          ICLATCHV.1 ICSHIFTV.6                # /OE; CLK INH (probable)
+net OPEN         ICSHIFTV.1 ICSHIFTV.9                # SER, /CLR: not drawn
+net -            ICLATCHV.2  ICSHIFTV.2
+net -            ICLATCHV.19 ICSHIFTV.3
+net -            ICLATCHV.16 ICSHIFTV.4
+net -            ICLATCHV.15 ICSHIFTV.5
+net -            ICLATCHV.12 ICSHIFTV.10
+net -            ICLATCHV.9  ICSHIFTV.11
+net -            ICLATCHV.6  ICSHIFTV.12
+net -            ICLATCHV.5  ICSHIFTV.14
+net -            ICSHIFTV.13 ICINVVID.1
+net -            ICINVVID.2 ICAND3_a.3
+net LRC          ICCRTC.13 ICAND3_a.4 ICAND3_b.9 ICAND3_b.10   # Line Rate Clock
+net -            ICCRTC.2 ICINV_10.11                 # Vertical Blanking
+net -            ICINV_10.10 ICAND3_a.5
+net VSYNC        ICCRTC.4 ICAND3_b.11 ICCPU.6         # Vertical Sync; /INT
+net VIDEO        ICAND3_a.6 BOARD:C44 EXT:CPU_MIX     # 680 ohm to pad B2 "OUT VIDEO"
+net SYNC         ICAND3_b.8 BOARD:C45 EXT:CPU_MIX     # 680 ohm to pad B2
+
+## screen RAM: 2114 x 2, 2102 x 2
+chip ICRAM_C1 2114
+chip ICRAM_C2 2114
+chip ICRAM_B1 2102
+chip ICRAM_B2 2102
+# Screen-RAM address bus (2026-12-11 reading, p6 (400,560,1100,2260)): ten
+# lines, each with a 2.2k pull-up, the same on the four RAMs. CPU A0-A4 and
+# P20-P22 come through BUF-TL, P23-P24 through BUF-125A; the DP8350 drives
+# them while its RAM Address Enable is high. SA<n> is a made-up label (after
+# the DP8350 pin A<n> on the line); CPU A0 is on the DP8350's A1 line, and its
+# A0 (36) is not drawn. The verticals are faint (about 200-225 on a 236-250
+# background), counted with intensity profiles: probable. The top-bus inputs
+# are matched across the p6/p7 seam by bundle order: probable.
+net SA1          ICBUFTL.3  ICCRTC.35 ICRAM_C1.5  ICRAM_C2.5  ICRAM_B1.8  ICRAM_B2.8
+net SA2          ICBUFTL.5  ICCRTC.34 ICRAM_C1.6  ICRAM_C2.6  ICRAM_B1.4  ICRAM_B2.4
+net SA3          ICBUFTL.7  ICCRTC.33 ICRAM_C1.7  ICRAM_C2.7  ICRAM_B1.5  ICRAM_B2.5
+net SA4          ICBUFTL.9  ICCRTC.32 ICRAM_C1.4  ICRAM_C2.4  ICRAM_B1.6  ICRAM_B2.6
+net SA5          ICBUFTL.11 ICCRTC.31 ICRAM_C1.3  ICRAM_C2.3  ICRAM_B1.7  ICRAM_B2.7
+net SA6          ICBUFTL.13 ICCRTC.30 ICRAM_C1.2  ICRAM_C2.2  ICRAM_B1.2  ICRAM_B2.2
+net SA7          ICBUFTL.15 ICCRTC.29 ICRAM_C1.1  ICRAM_C2.1  ICRAM_B1.1  ICRAM_B2.1
+net SA8          ICBUFTL.17 ICCRTC.28 ICRAM_C1.17 ICRAM_C2.17 ICRAM_B1.16 ICRAM_B2.16
+net SA9          ICBUF_125A.3 ICCRTC.27 ICRAM_C1.16 ICRAM_C2.16 ICRAM_B1.15 ICRAM_B2.15
+net SA10         ICBUF_125A.6 ICCRTC.26 ICRAM_C1.15 ICRAM_C2.15 ICRAM_B1.14 ICRAM_B2.14
+# One select for the four RAMs (2114 /CS 8, 2102 /CE 13), from MUX-ROW 1Y on
+# p7 (probable: the seam) (2026-12-11 reading)
+net SEL_SR       ICMUXROW.4 ICRAM_C1.8 ICRAM_C2.8 ICRAM_B1.13 ICRAM_B2.13   # (made-up label)
+# One write line for RAM-C1/C2 (/WE), RAM-B1/B2 (R/W) and, along p7 y~1177,
+# all six RAM-V (/WE); probable. Driven by OR-g 3; its vertical also dots onto
+# the RAM-V1/V2 pin-10 row at p6 y~1343 (2026-12-11 reading).
+net WE_V         ICOR_g.3 ICRAM_C1.10 ICRAM_C2.10 ICRAM_B1.3 ICRAM_B2.3 ICRAM_V1.10 ICRAM_V2.10 ICRAM_V3.10 ICRAM_V4.10 ICRAM_V5.10 ICRAM_V6.10 BOARD:C27   # one row at p6 y~1343 / p7 y~1340 (not p7 y~1177), on to pad C27: probable, the p7/p8 seam by bundle order (2026-12-12 reading, monza/docs/CPU_LEFTOVERS_READING.md)
+# RAM-B1/B2 DATA OUT rows (2026-12-11 reading, p6 (400,1700,1000,2060) x2):
+# each row runs left to a BUF-125B output (faint vertical: probable) and has
+# a dot going up to DEC-V C / G1 (clear).
+net G1V          ICRAM_B2.12 ICBUF_125B.11 ICDECV.6 BOARD:C38   # 2.2k pull-up (made-up label)
+net CV           ICRAM_B1.12 ICBUF_125B.8 ICDECV.3 BOARD:C37    # 2.2k pull-up (made-up label)
+# Screen data bus SD0-SD7 (the trace's table by RAM pin). RAM-C1 11 and
+# RAM-C2 12, which the trace had only by elimination, were followed to C34
+# (VA8) and C21 (VA5) (2026-12-11 reading: probable, faint). BUF-B's outputs
+# are on these lines too.
+net SDB          ICRAM_C1.14 ICBUFB.3 ICBUFVA.17 ICDECV.2 BOARD:C36
+net SDA          ICRAM_C1.13 ICBUFB.5 ICBUFVA.15 ICDECV.1 BOARD:C40
+net VA9          ICRAM_C1.12 ICBUFB.7 ICBUFVA.13 ICRAM_V1.15 ICRAM_V2.15 ICRAM_V3.15 ICRAM_V4.15 ICRAM_V5.15 ICRAM_V6.15 ICROM_V1.22 ICROM_V2.22 ICROM_V3.22 ICROM_V4.22 BOARD:C35
+net VA7          ICRAM_C2.14 ICBUFB.11 ICBUFVA.9 ICRAM_V1.17 ICRAM_V2.17 ICRAM_V3.17 ICRAM_V4.17 ICRAM_V5.17 ICRAM_V6.17 ICROM_V1.1 ICROM_V2.1 ICROM_V3.1 ICROM_V4.1 BOARD:C33
+net VA6          ICRAM_C2.13 ICBUFB.13 ICBUFVA.7 ICRAM_V1.1 ICRAM_V2.1 ICRAM_V3.1 ICRAM_V4.1 ICRAM_V5.1 ICRAM_V6.1 ICROM_V1.2 ICROM_V2.2 ICROM_V3.2 ICROM_V4.2 BOARD:C20
+net VA4          ICRAM_C2.11 ICBUFB.17 ICBUFVA.3 ICRAM_V1.3 ICRAM_V2.3 ICRAM_V3.3 ICRAM_V4.3 ICRAM_V5.3 ICRAM_V6.3 ICROM_V1.4 ICROM_V2.4 ICROM_V3.4 ICROM_V4.4 BOARD:C22
+net VA5          ICRAM_C2.12 ICBUFB.15 ICBUFVA.5 ICRAM_V1.2 ICRAM_V2.2 ICRAM_V3.2 ICRAM_V4.2 ICRAM_V5.2 ICRAM_V6.2 ICROM_V1.3 ICROM_V2.3 ICROM_V3.3 ICROM_V4.3 BOARD:C21
+net VA8          ICRAM_C1.11 ICBUFB.9 ICBUFVA.11 ICRAM_V1.16 ICRAM_V2.16 ICRAM_V3.16 ICRAM_V4.16 ICRAM_V5.16 ICRAM_V6.16 ICROM_V1.23 ICROM_V2.23 ICROM_V3.23 ICROM_V4.23 BOARD:C34
+
+## CPU access to the screen-RAM address: BUF-TL, BUF-125A/B, MUX-VA, BUF-VA
+chip ICBUFTL 81LS95
+chip ICBUF_125A 74125            # pins 1-6
+chip ICBUF_125B 74125            # pins 8-13
+chip ICMUXVA 74157
+chip ICBUFVA 81LS95
+net GND          ICBUFTL.1
+net STL          ICAND_a.8 ICBUFTL.19 ICBUF_125A.1 ICBUF_125A.4   # from AND-a 8 (probable: long faint run, two seams) (2026-12-11 reading) (made-up label)
+# BUF-TL and BUF-125A: inputs on the top bus, outputs on SA1-SA10 above
+net SVA          ICAND_b.11 ICMUXVA.1 ICBUF_125B.10 ICBUF_125B.13 ICBUFVA.19   # from AND-b 11, which enters at the dot p6 (1077,717); the "line from the left" is BUF-125B's own enable tie (probable: long faint run) (2026-12-11 reading) (made-up label)
+net GND          ICMUXVA.15
+net -            ICCRTC.9 ICMUXVA.3                   # LC0
+net -            ICCRTC.8 ICMUXVA.6                   # LC1
+net -            ICCRTC.7 ICMUXVA.10                  # LC2
+net -            ICCRTC.6 ICMUXVA.13                  # LC3
+# Pads C31, C25, C26, C30 (VA0-VA3): each MUX-VA output runs straight down
+# to its pad with two dots only (the RAM-V and ROM-V rows); dark, not faint:
+# clear (2026-12-13 reading, monza/docs/CPU_LEFTOVERS_READING.md). The logic
+# board's sheets give these pad numbers other names (VT: C25 "CP DOT", C31 a
+# 74367 enable; ROAD: C26 "CP ENDRIGA", C30 "BLN VERT"); the CPU strips do
+# not settle that conflict, and no DP8350 output reaches a connector C pad.
+net VA0          ICMUXVA.4  ICRAM_V1.5 ICRAM_V2.5 ICRAM_V3.5 ICRAM_V4.5 ICRAM_V5.5 ICRAM_V6.5 ICROM_V1.8 ICROM_V2.8 ICROM_V3.8 ICROM_V4.8 BOARD:C31
+net VA1          ICMUXVA.7  ICRAM_V1.6 ICRAM_V2.6 ICRAM_V3.6 ICRAM_V4.6 ICRAM_V5.6 ICRAM_V6.6 ICROM_V1.7 ICROM_V2.7 ICROM_V3.7 ICROM_V4.7 BOARD:C25
+net VA2          ICMUXVA.9  ICRAM_V1.7 ICRAM_V2.7 ICRAM_V3.7 ICRAM_V4.7 ICRAM_V5.7 ICRAM_V6.7 ICROM_V1.6 ICROM_V2.6 ICROM_V3.6 ICROM_V4.6 BOARD:C26
+net VA3          ICMUXVA.12 ICRAM_V1.4 ICRAM_V2.4 ICRAM_V3.4 ICRAM_V4.4 ICRAM_V5.4 ICRAM_V6.4 ICROM_V1.5 ICROM_V2.5 ICROM_V3.5 ICROM_V4.5 BOARD:C30
+net GND          ICBUFVA.1                            # /G1
+
+## CPU write to the screen data bus: BUF-B (2026-12-11 reading)
+# Inputs: each row has one dot, on pads C11, C9, C8, C7, C6, C5, C4, C3, and
+# runs on to LATCH-ADR's D pins, so BUF-B 2 is on DB7 ... 18 on DB0. Outputs:
+# on the SD lines, by the pads C36, C40, C35, C34, C33, C20, C21, C22 (in the
+# nets above). Rows 7, 9 and 15 are faint: probable; the rest clear.
+chip ICBUFB 81LS95
+net GND          ICBUFB.19                            # /G2: open triangle
+
+## character generator: 74LS138, RAM-V1..V6 (2114), ROM-V1..V4 (2708)
+chip ICDECV 74138
+chip ICRAM_V1 2114
+chip ICRAM_V2 2114
+chip ICRAM_V3 2114
+chip ICRAM_V4 2114
+chip ICRAM_V5 2114
+chip ICRAM_V6 2114
+chip ICROM_V1 2708
+chip ICROM_V2 2708
+chip ICROM_V3 2708
+chip ICROM_V4 2708
+chip ICBUFD 81LS95
+chip ICBUFE 81LS95
+net GND          ICDECV.5
+net -            ICDECV.15 ICRAM_V3.8 ICRAM_V4.8
+net -            ICDECV.14 ICRAM_V5.8 ICRAM_V6.8
+# U12: Y4 selects RAM-V1/V2 and ROM-V1 together, with a drawn dot
+net -            ICDECV.11 ICRAM_V1.8 ICRAM_V2.8 ICROM_V1.20
+net -            ICDECV.10 ICROM_V2.20
+net -            ICDECV.9 ICROM_V3.20
+net -            ICDECV.7 ICROM_V4.20
+net NC           ICDECV.13 ICDECV.12                  # Y2, Y3: not drawn
+net GND          ICBUFD.19 ICBUFE.19
+net VD0          ICRAM_V1.11 ICRAM_V3.11 ICRAM_V5.11 ICROM_V1.17 ICROM_V2.17 ICROM_V3.17 ICROM_V4.17 ICBUFD.17 BOARD:C10
+net VD1          ICRAM_V1.12 ICRAM_V3.12 ICRAM_V5.12 ICROM_V1.16 ICROM_V2.16 ICROM_V3.16 ICROM_V4.16 ICBUFD.15 ICBUFE.16 ICLATCHV.4  BOARD:C17
+net VD2          ICRAM_V1.13 ICRAM_V3.13 ICRAM_V5.13 ICROM_V1.15 ICROM_V2.15 ICROM_V3.15 ICROM_V4.15 ICBUFD.13 ICBUFE.14 ICLATCHV.7  BOARD:C12
+net VD3          ICRAM_V1.14 ICRAM_V3.14 ICRAM_V5.14 ICROM_V1.14 ICROM_V2.14 ICROM_V3.14 ICROM_V4.14 ICBUFD.11 ICBUFE.12 ICLATCHV.8  BOARD:C_NN   # pad number not printed
+net VD4          ICRAM_V2.11 ICRAM_V4.11 ICRAM_V6.11 ICROM_V1.13 ICROM_V2.13 ICROM_V3.13 ICROM_V4.13 ICBUFD.9  ICBUFE.8  ICLATCHV.13 BOARD:C15
+net VD5          ICRAM_V2.12 ICRAM_V4.12 ICRAM_V6.12 ICROM_V1.11 ICROM_V2.11 ICROM_V3.11 ICROM_V4.11 ICBUFD.7  ICBUFE.6  ICLATCHV.14 BOARD:C14   # "14" or "19" (U9)
+net VD6          ICRAM_V2.13 ICRAM_V4.13 ICRAM_V6.13 ICROM_V1.10 ICROM_V2.10 ICROM_V3.10 ICROM_V4.10 ICBUFD.5  ICBUFE.4  ICLATCHV.17 BOARD:C24
+net VD7          ICRAM_V2.14 ICRAM_V4.14 ICRAM_V6.14 ICROM_V1.9  ICROM_V2.9  ICROM_V3.9  ICROM_V4.9  ICBUFD.3  ICBUFE.2  ICLATCHV.18 BOARD:C23   # pad C23: clear (2026-12-12 reading, monza/docs/CPU_LEFTOVERS_READING.md)
+# LATCH-V D0 and BUF-E A8 are joined to each other only: no driver drawn
+net LV_D0        ICLATCHV.3 ICBUFE.18 EXT:CPU_UNC   # re-read clear: D0 goes only to BUF-E 18, crossing the VD rows without dots; both are inputs, so nothing drives it as drawn (2026-12-12 reading, monza/docs/CPU_LEFTOVERS_READING.md)
+# Pads C23 (VD7) and C27 (WE_V) were read on 2026-12-12; C39 is on G2A_V.
