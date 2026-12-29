@@ -92,6 +92,7 @@ wire  [31:0] joystick_0;
 wire   [8:0] spinner_0;
 
 wire         video_rotated;
+reg          new_vmode = 0;
 wire         pxl_cen, hbl, vbl, hs, vs;
 wire   [7:0] red, green, blue;
 wire signed [15:0] snd_left, snd_right;
@@ -107,6 +108,7 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 	.forced_scandoubler(forced_scandoubler),
 	.direct_video(direct_video),
 	.video_rotated(video_rotated),
+	.new_vmode(new_vmode),
 
 	.buttons(buttons),
 	.status(status),
@@ -210,6 +212,23 @@ screen_rotate screen_rotate
 	.no_rotate  ( no_rotate ),
 	.flip       ( 1'b0      )
 );
+
+// Both refresh rates have the same 280 x 240 pixels, so MiSTer does not see the
+// change by itself: new_vmode makes it measure the picture again. The game
+// restarts with the new rate and the picture in progress is cut short, so wait
+// for the second vertical sync, when a whole picture at the new rate has passed.
+always @(posedge clk_sys) begin
+	reg       rate = 0, old_vs = 0;
+	reg [1:0] wait_vs = 0;
+
+	rate   <= status[15];
+	old_vs <= VGA_VS;
+	if (rate != status[15]) wait_vs <= 2'd2;
+	else if (VGA_VS && !old_vs && wait_vs != 2'd0) begin
+		wait_vs <= wait_vs - 2'd1;
+		if (wait_vs == 2'd1) new_vmode <= ~new_vmode;
+	end
+end
 
 ///////// Audio /////////
 // Signed 16-bit stereo
