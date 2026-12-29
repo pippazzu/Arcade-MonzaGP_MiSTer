@@ -1,6 +1,6 @@
 # Files from the Monaco GP core
 
-From [MonacoGP_MiSTer](https://github.com/pippazzu/MonacoGP_MiSTer), with the
+From [Arcade-MonacoGP_MiSTer](https://github.com/pippazzu/Arcade-MonacoGP_MiSTer), with the
 same paths:
 
 - `hdl/jtmonacogp_sound.v`, `hdl/jtmonacogp_snd_*`: Sega's sound board 96598-P, which

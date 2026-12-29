@@ -523,7 +523,7 @@ further it says so.
 
 ## Comparison with Monaco GP sheet H (idea only)
 
-Monaco's sheet H ([SHEET_H_LOGIC.md](https://github.com/pippazzu/MonacoGP_MiSTer/blob/main/docs/SHEET_H_LOGIC.md)) has three
+Monaco's sheet H ([SHEET_H_LOGIC.md](https://github.com/pippazzu/Arcade-MonacoGP_MiSTer/blob/main/docs/SHEET_H_LOGIC.md)) has three
 position channels of two 74161s, clocked once per line, that load 7, 8 or 9
 to move one line a frame, with speed set by one-shots and PR-38/39, and a
 16-line window when the high half reaches a value. Monza keeps the **16-line

@@ -8,7 +8,7 @@ the MiSTer core made from it is in the top folder ([docs/MISTER.md](../docs/MIST
 No ROM data, manual, schematic scan or recording is in the repository. Documents named
 in the traces that are not here (`docs/SOUND_LOGIC.md`, `docs/SHEET_*_LOGIC.md`,
 `docs/trace/`, `pro/`) are in
-[MonacoGP_MiSTer](https://github.com/pippazzu/MonacoGP_MiSTer). "The MAME driver" in the
+[Arcade-MonacoGP_MiSTer](https://github.com/pippazzu/Arcade-MonacoGP_MiSTer). "The MAME driver" in the
 traces and comments is a test program written for this project, to run the game's
 program and compare pictures; it is not in the repository.
 

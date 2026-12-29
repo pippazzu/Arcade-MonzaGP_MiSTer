@@ -73,6 +73,6 @@ Template_MiSTer, Quartus 17.0: see [docs/MISTER.md](docs/MISTER.md#building). Th
 
 Thanks to [Vernimark](https://www.vernimark.com/arcades/videogioco/monza-gp/) for the original board recording.
 
-Uses Template_MiSTer by Sorgelig, the T48 CPU core by Arnim Laeuger, and the sound board of [MonacoGP_MiSTer](https://github.com/pippazzu/MonacoGP_MiSTer). This core is licensed under GPLv3.
+Uses Template_MiSTer by Sorgelig, the T48 CPU core by Arnim Laeuger, and the sound board of [Arcade-MonacoGP_MiSTer](https://github.com/pippazzu/Arcade-MonacoGP_MiSTer). This core is licensed under GPLv3.
 
 Vibecoded.
