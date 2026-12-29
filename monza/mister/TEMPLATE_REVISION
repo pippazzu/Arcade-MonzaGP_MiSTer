@@ -1,6 +1,6 @@
 https://github.com/MiSTer-devel/Template_MiSTer
-d6324f239f43d3b357ddcd82326e10533e32af6e
-2026-11-20 Fix screen_rotate's triple buffering (#126)
-sys/ is copied unchanged from this revision (the copy the Monaco GP shell uses).
+811fc6e597f3d1c7116d9205aef14ab466377f4a
+2026-12-28 ascal: fix flicker at small HDMI modes (#131)
+sys/ is copied unchanged from this revision.
 rtl/pll.v and rtl/pll/ are sys/pll_hdmi's files renamed, with other numbers (43.684211 MHz). rtl/pll_snd.v and rtl/pll_snd/ are Template's
 rtl/pll files renamed, at 48.0 MHz.
