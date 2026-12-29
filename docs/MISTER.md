@@ -74,9 +74,10 @@ Quartus 17.0.2 Lite. Build from a copy; editing here during a run corrupts the `
     cp -r Arcade-MonzaGP.* files.qip rtl sys monza cores $d/
     cd $d && quartus_sh --flow compile Arcade-MonzaGP
 
-The build of 24 December 2026, seed 2: 40,559 of 41,910 ALMs (97%), 380 of 553 M10K, 107 of 112 DSP.
-Smallest slacks: setup 0.268, hold 0.151, recovery 3.512, removal 0.802 ns. The chip is nearly full, so the result
-depends on the seed (`SEED` in the `.qsf`): 4 and 5 miss setup on the HDMI clock with this source. After a change, try other seeds until every slack is positive.
+The build of 29 December 2026, seed 2: 40,826 of 41,910 ALMs (97%), 379 of 553 M10K, 107 of 112 DSP.
+Smallest slacks over all four timing corners (`quartus_sta --multicorner=on`): setup 0.474, hold 0.108, recovery 4.110,
+removal 0.409 ns. The chip is nearly full, so the result depends on the seed (`SEED` in the `.qsf`); 1 and 3 also pass
+with this source. After a change, try other seeds until every slack is positive.
 
 ## Sound: which bit drives what
 
