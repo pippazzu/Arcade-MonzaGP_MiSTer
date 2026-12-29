@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <misterromdescription>
   <name>Monza GP (set 2)</name>
-  <setname>monzagp</setname>
+  <setname>monzagpa</setname>
   <rbf>MonzaGP</rbf>
   <year>1981</year>
   <manufacturer>Olympia</manufacturer>
