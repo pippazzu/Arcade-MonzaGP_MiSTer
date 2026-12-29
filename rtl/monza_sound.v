@@ -8,7 +8,7 @@
 // EVERYTHING IN THIS FILE IS A STAND-IN, NOT ORIGINAL CIRCUITRY. No drawing
 // shows which latch output goes to which sound-board pad, and the CPU drawing
 // has one 8-bit latch where the program writes two bytes a frame. What each
-// choice rests on is written beside it; monza/mister/README.md has the
+// choice rests on is written beside it; docs/MISTER.md has the
 // evidence and the comparison with the recording.
 //
 // STAND-IN 1, two registers. The program writes a first byte and, a few
@@ -54,7 +54,7 @@ module monza_sound(
 
     // ---------------------------------------------------------------- STAND-IN 2
     // Which bit is which input. "Program" = what the bit means in the program
-    // (monza/docs/CPU_PROGRAM_SOUND.md, and monza/mister/README.md).
+    // (monza/docs/CPU_PROGRAM_SOUND.md, and docs/MISTER.md).
     //
     // First byte, 7, 6, 5: the car's speed, 0 to 7, bit 7 the lowest bit
     //   -> S-ACCE A, B, C. Program, clear; the order is also the pads' order.

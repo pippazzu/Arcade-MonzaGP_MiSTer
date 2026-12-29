@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# The Monza GP boards (generated, unchanged), from monza/sync:
+set_global_assignment -name VERILOG_FILE monza/sync/monza_system.v
+set_global_assignment -name VERILOG_FILE monza/sync/monza_standins.v
+set_global_assignment -name VERILOG_FILE monza/sync/ttl_cells_sync.v
+set_global_assignment -name VERILOG_FILE monza/sync/monza_board_cpu_sync.v
+set_global_assignment -name VERILOG_FILE monza/sync/monza_board_logic_sync.v
+set_global_assignment -name VERILOG_FILE monza/sync/monza_board_display_sync.v
+set_global_assignment -name VERILOG_FILE monza/hdl/monza_dp8350.v
+# Monaco GP's sound board, unchanged, from cores/monacogp/hdl:
+set_global_assignment -name SEARCH_PATH cores/monacogp/hdl
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_sound.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_band.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_d1.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_d2.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_d2vco.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_d3.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_d5.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_d67.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_d6bank.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_d7car.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_d7ctl.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_expl.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_mc3340.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_mix.v
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_snd_noise.v
+# The 8035 (T48, third party):
+set_global_assignment -name VERILOG_FILE rtl/t48/t48_core.v
+# The shell:
+set_global_assignment -name VERILOG_FILE cores/monacogp/hdl/jtmonacogp_font.v
+set_global_assignment -name VERILOG_FILE rtl/monza_hud.v
+set_global_assignment -name VERILOG_FILE rtl/monza_top.v
+set_global_assignment -name VERILOG_FILE rtl/monza_sound.v
+set_global_assignment -name VERILOG_FILE rtl/monza_wheel.v
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/mister-devel/spinner.sv
+set_global_assignment -name QIP_FILE rtl/pll.qip
+set_global_assignment -name QIP_FILE rtl/pll_snd.qip
+set_global_assignment -name SDC_FILE Arcade-MonzaGP.sdc
+set_global_assignment -name SYSTEMVERILOG_FILE Arcade-MonzaGP.sv

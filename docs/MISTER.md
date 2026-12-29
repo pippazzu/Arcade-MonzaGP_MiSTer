@@ -1,7 +1,7 @@
 # Monza GP for MiSTer
 
 The core for Monza GP (Olympia, 1981), on MiSTer-devel's Template_MiSTer
-framework. `sys/` is unchanged; its revision is in `TEMPLATE_REVISION`.
+framework. The Quartus project is in the top folder. `sys/` is unchanged; its revision is in `TEMPLATE_REVISION`.
 
 ## Files
 
@@ -70,10 +70,9 @@ and Passing car R109. High scores are written to the SD card with the menu's sav
 
 Quartus 17.0.2 Lite. Build from a copy; editing here during a run corrupts the `.qsf`:
 
-    d=build/mister; mkdir -p $d/monza $d/cores/monacogp
-    cp -r monza/mister monza/sync monza/hdl $d/monza/
-    cp -r cores/monacogp/hdl $d/cores/monacogp/
-    cd $d/monza/mister && quartus_sh --flow compile Arcade-MonzaGP
+    d=build/mister; mkdir -p $d
+    cp -r Arcade-MonzaGP.* files.qip rtl sys monza cores $d/
+    cd $d && quartus_sh --flow compile Arcade-MonzaGP
 
 The build of 24 December 2026, seed 2: 40,559 of 41,910 ALMs (97%), 380 of 553 M10K, 107 of 112 DSP.
 Smallest slacks: setup 0.268, hold 0.151, recovery 3.512, removal 0.802 ns. The chip is nearly full, so the result
@@ -114,7 +113,7 @@ Simulated with Monaco's unchanged modules, against the recording
 The siren's two notes have the same ratio (1.07) and the same rate in both; Monza's
 are about 35% higher. The tune's length and the passing cars' period differ too.
 These are left as they are: the sound board is meant to be Monaco GP's. Monza's
-drawing differs in places (`docs/trace/SOUND_COMPARE_1.md`, `_2.md`). The engine's
+drawing differs in places (`monza/docs/trace/SOUND_COMPARE_1.md`, `_2.md`). The engine's
 pitch was not compared note by note. D-5's note PROM is Monaco's; Monza's is not dumped.
 
 ## Checks
@@ -128,6 +127,7 @@ All in simulation, except the last one:
   pulse that meets the program's own write to the car's position is gated here (MC-153-1, as drawn), and
   simply added in the driver.
 - **Board benches**: `python scripts/run_tests.py`.
+- **Refresh rate change**: `python scripts/test_refresh.py` (Verilator): MiSTer measures the picture again.
 - **MRAs**: each builds an 18,976-byte image, equal to `scripts/monza_roms.py --set 1` or `--set 2` followed by the note PROM.
 - **On a MiSTer**: the build of 24 December 2026 has been played, on HDMI at 1080p and on a CRT TV at both refresh rates.
 

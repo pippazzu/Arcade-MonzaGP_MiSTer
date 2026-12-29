@@ -4,7 +4,7 @@
 // clk is 4 x the board's dot clock; every board signal is sampled on it (monza/sync/ttl_cells_sync.v).
 // The drawing prints no crystal. The screen flicker in the gameplay recording gives 48.55 pictures a second, which
 // is 10.604 MHz for the standard DP8350 picture of 700 x 312 dots. Its standard 10.92 MHz would give 50. (A board
-// note lists "oscillator 10535"; 10.535 MHz gives 48.55 with 310 lines.) monza/mister runs clk at 43.684211 MHz
+// note lists "oscillator 10535"; 10.535 MHz gives 48.55 with 310 lines.) The MiSTer core runs clk at 43.684211 MHz
 // (10.921 MHz dots) and reaches 48.55 by holding the boards still between pictures.
 `default_nettype none
 module monza_system #(parameter integer MONITOR_AC = 1)(   // STAND-IN monitor: 1 = brightness follows the picture

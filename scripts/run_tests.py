@@ -66,7 +66,7 @@ def main():
     write_synthetic(rom)
     board = ROOT / "monza/board"
     cells = ROOT / "cores/monacogp/board/ttl_cells.v"
-    big = [board / "monza_cells.v", ROOT / "monza/hdl/monza_dp8350.v", ROOT / "monza/mister/rtl/t48/t48_core.v"]
+    big = [board / "monza_cells.v", ROOT / "monza/hdl/monza_dp8350.v", ROOT / "rtl/t48/t48_core.v"]
     # the T48 core and the DP8350 model carry no timescale
     strict = [iv, "-g2005", "-Wall", "-Wno-portbind", "-Wno-timescale"]
     jobs = [[[sys.executable, ROOT / "scripts" / s, "--check"]] for s in ("netlist_gen.py", "ic_count.py", "sync_gen.py")]

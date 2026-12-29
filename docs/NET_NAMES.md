@@ -221,7 +221,7 @@ What Monza needs beyond the format above:
   and dropped where it does not: `ICBUF_A1`, `ICOR_a`, `ICLATCHADR`, `IC74B`.
 - Its 8035 and DP8350 are the cells `ttl_8035` and `ttl_8350` in
   `monza/board/monza_cells.v`, which the generator reads beside
-  `ttl_cells.v`. They wrap the T48 core (`monza/mister/rtl/t48/t48_core.v`) and
+  `ttl_cells.v`. They wrap the T48 core (`rtl/t48/t48_core.v`) and
   `monza/hdl/monza_dp8350.v`; compiling the CPU board needs both files.
 - A bus wired to a part's bidirectional pins (the 8035's data bus, a 2114's
   I/O) may leave the board through pads or end in an unmodelled part; it is

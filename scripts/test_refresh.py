@@ -15,7 +15,6 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SHELL = ROOT / "monza/mister"
 OUT = ROOT / "build/refresh"
 UCRT = Path("C:/msys64/ucrt64")
 
@@ -33,7 +32,7 @@ def main():
     verilator = (UCRT / "bin/verilator_bin.exe") if UCRT.is_dir() else "verilator"
     gxx = (UCRT / "bin/g++.exe") if UCRT.is_dir() else "g++"
 
-    def run(*cmd, cwd=SHELL):
+    def run(*cmd, cwd=ROOT):
         r = subprocess.run([str(c) for c in cmd], cwd=cwd, env=env, text=True,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if r.returncode:
@@ -41,20 +40,20 @@ def main():
 
     # Quartus sees R_in, G_in and B_in outside video_mixer's unnamed generate
     # branches; Verilator does not. The copy declares them first, no more.
-    mixer = (SHELL / "sys/video_mixer.sv").read_text(encoding="utf-8")
+    mixer = (ROOT / "sys/video_mixer.sv").read_text(encoding="utf-8")
     mixer, n = re.subn(r"\t\twire \[(?:7|DWIDTH):0\] ([RGB]_in)\s*=", r"\t\tassign \1 =", mixer)
     mixer, m = re.subn(r"generate\n(\tif\(GAMMA && HALF_DEPTH\))",
                        r"wire [DWIDTH_SD:0] R_in,G_in,B_in;\ngenerate\n\1", mixer)
     if (n, m) != (6, 1):
         sys.exit("sys/video_mixer.sv has changed: update this script")
     (OUT / "video_mixer.sv").write_text(mixer, encoding="utf-8")
-    sync = re.search(r"module sync_fix\n.*?endmodule\n", (SHELL / "sys/sys_top.v").read_text(encoding="utf-8"), re.S)
+    sync = re.search(r"module sync_fix\n.*?endmodule\n", (ROOT / "sys/sys_top.v").read_text(encoding="utf-8"), re.S)
     (OUT / "sync_fix.v").write_text(sync[0], encoding="utf-8")   # arcade_video uses it
     (OUT / "build_id.v").write_text('`define BUILD_DATE "000000"\n')
     for old in OUT.glob("Vvl_refresh*"):
         old.unlink()
 
-    qip = (SHELL / "files.qip").read_text()
+    qip = (ROOT / "files.qip").read_text()
     rtl = [f for f in re.findall(r"VERILOG_FILE (\S+)", qip)
            if "/hdl/jtmonacogp_s" not in f and not f.endswith(("monza_sound.v", "spinner.sv", "Arcade-MonzaGP.sv"))]
     sys_ = [f"sys/{f}" for f in ("hps_io.sv", "arcade_video.v", "gamma_corr.sv", "scandoubler.v", "hq2x.sv",

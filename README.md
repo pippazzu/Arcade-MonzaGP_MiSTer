@@ -61,13 +61,13 @@ Unreadable or missing parts of the drawings have stand-ins, marked in the source
 
 ## Documentation
 
-- [monza/mister/README.md](monza/mister/README.md): the core, video timing, sound connections, build and checks.
+- [docs/MISTER.md](docs/MISTER.md): the core, video timing, sound connections, build and checks.
 - [monza/README.md](monza/README.md): the board transcription and its sources. The schematics themselves are not included.
 - [docs/NET_NAMES.md](docs/NET_NAMES.md): the netlist format and wire names.
 
 ## Building
 
-Template_MiSTer, Quartus 17.0: see [monza/mister/README.md](monza/mister/README.md#building). The FPGA is 97% full, so timing depends on the fitter seed. Tests: `python scripts/run_tests.py`, with Icarus Verilog.
+Template_MiSTer, Quartus 17.0: see [docs/MISTER.md](docs/MISTER.md#building). The FPGA is 97% full, so timing depends on the fitter seed. Tests: `python scripts/run_tests.py`, with Icarus Verilog.
 
 ## Credits
 
