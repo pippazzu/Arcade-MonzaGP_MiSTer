@@ -7,8 +7,8 @@ An Intel 8035 CPU replaces part of Monaco GP's TTL logic. The rest is still TTL,
 ## Installation
 
 - `releases/Monza GP.mra` goes in `_Arcade`. This is set 1, with the MONZA G.P. title logo.
-- `releases/Monza GP (set 2).mra` goes in `_Arcade/_alternatives/_Monza GP`. This is set 2, with the OLYMPIA title logo. The game is the same.
-- `releases/MonzaGP_*.rbf` goes in `_Arcade/cores`.
+- `releases/_alternatives/_Monza GP/Monza GP (set 2).mra` goes in `_Arcade/_alternatives/_Monza GP`. This is set 2, with the OLYMPIA title logo. The game is the same.
+- The newest `releases/Arcade-MonzaGP_*.rbf` goes in `_Arcade/cores`. Delete any older `MonzaGP_*.rbf` there, or MiSTer loads that one.
 
 ROMs are not included. Please provide your own, from MAME's romset:
 
